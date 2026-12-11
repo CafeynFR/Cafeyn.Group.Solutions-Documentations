@@ -322,7 +322,7 @@
 
 <div class="topbar">
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-  <div class="brandmark"><span class="dot"></span>CGS <span class="ver">v0.2.0</span></div>
+  <div class="brandmark"><span class="dot"></span>CGS <span class="ver">v1.2.2</span></div>
   <span class="tagline">Cafeyn content SDK — JavaScript · React · Vue</span>
 </div>
 
@@ -348,6 +348,10 @@
     <a href="#theming-dark" class="nav-link sub">Light and dark mode</a>
     <a href="#theming-brand" class="nav-link sub">Brand colors</a>
     <a href="#theming-readers" class="nav-link sub">Reading engines</a>
+    <a href="#events" class="nav-link">Events</a>
+    <a href="#events-listen" class="nav-link sub">Listening to events</a>
+    <a href="#events-navigation" class="nav-link sub">SPA navigation</a>
+    <a href="#events-reference" class="nav-link sub">Event reference</a>
 
     <h5>Core SDK</h5>
     <a href="#core" class="nav-link">Overview</a>
@@ -357,6 +361,7 @@
     <a href="#core-articles" class="nav-link sub">Articles</a>
     <a href="#core-skeletons" class="nav-link sub">Skeletons</a>
     <a href="#core-reader" class="nav-link sub">Reader tickets</a>
+    <a href="#core-user" class="nav-link sub">User · Account rights</a>
 
     <h5>Components</h5>
     <a href="#comp-header" class="nav-link sub">Section header</a>
@@ -367,6 +372,8 @@
     <a href="#comp-issuesection" class="nav-link sub">IssueSection</a>
     <a href="#comp-issuehighlighted" class="nav-link sub">IssueHighlighted</a>
     <a href="#comp-addinsection" class="nav-link sub">AddInSection</a>
+    <a href="#comp-mediacell" class="nav-link sub">MediaCell</a>
+    <a href="#comp-mediasection" class="nav-link sub">MediaSection</a>
     <a href="#comp-publicationcell" class="nav-link sub">PublicationCell</a>
     <a href="#comp-publicationsection" class="nav-link sub">PublicationSection</a>
     <a href="#comp-skeleton" class="nav-link sub">Skeleton</a>
@@ -400,7 +407,7 @@
         <p>The SDK can be used at two levels:</p>
         <ul>
           <li><strong>The core (<code class="inline">core</code>)</strong> — a single <code class="inline">CGS</code> class that handles authentication and exposes the content API (articles, issues, publications, media, videos). It is used by all the other packages and can also be consumed directly.</li>
-          <li><strong>The component libraries (<code class="inline">react</code>, <code class="inline">vue</code>, <code class="inline">vanilla</code>)</strong> — the same catalog of 12 components (sections, cells, readers, skeleton) implemented in all three ecosystems with the same props API.</li>
+          <li><strong>The component libraries (<code class="inline">react</code>, <code class="inline">vue</code>, <code class="inline">vanilla</code>)</strong> — the same catalog of 14 components (sections, cells, headers, readers, skeleton) implemented in all three ecosystems with the same props API.</li>
         </ul>
         <p>Two specialized reading engines, <strong>articlereader</strong> and <strong>pdfreader</strong>, are packaged independently (Svelte, compiled into standalone scripts) and embedded by the <code class="inline">ArticleReader</code> / <code class="inline">PDFReader</code> components — or usable directly, without a framework.</p>
       </div>
@@ -434,7 +441,6 @@
         <div class="snippet-group active" data-fw="vanilla">
           <div class="snippet"><div class="bar"><span class="fname">index.html</span></div>
           <pre><span class="tok-com">&lt;!-- no npm install: the vanilla library is distributed as ready-to-use scripts --&gt;</span>
-<span class="tok-tag">&lt;link</span> <span class="tok-attr">rel</span>=<span class="tok-str">"stylesheet"</span> <span class="tok-attr">href</span>=<span class="tok-str">"/cgs/core/index.css"</span><span class="tok-tag">&gt;</span>
 <span class="tok-tag">&lt;script</span> <span class="tok-attr">src</span>=<span class="tok-str">"/cgs/core/index.iife.js"</span><span class="tok-tag">&gt;&lt;/script&gt;</span>  <span class="tok-com">&lt;!-- exposes window.CGS --&gt;</span>
 
 <span class="tok-tag">&lt;link</span> <span class="tok-attr">rel</span>=<span class="tok-str">"stylesheet"</span> <span class="tok-attr">href</span>=<span class="tok-str">"/cgs/components/index.css"</span><span class="tok-tag">&gt;</span>
@@ -447,17 +453,22 @@
       </div>
 
       <h3 class="sub-h" id="gs-download">Download the vanilla build</h3>
-      <div class="prose"><p>Download the files below and host them on your site (for example under <code class="inline">/cgs/</code>, as in the example above). These links always point to the latest published version.</p></div>
+      <div class="prose"><p>Download the files below and host them on your site (for example under <code class="inline">/cgs/</code>, as in the example above). These links always point to the latest published version. The <code class="inline">articlereader</code> and <code class="inline">pdfreader</code> files are only needed on the pages that open an <a href="#reader-article">Article Reader</a> or a <a href="#reader-pdf">PDF Reader</a>; the <code class="inline">.d.ts</code> files are TypeScript declarations, only useful at development time.</p></div>
       <div class="table-wrap"><table class="props">
         <tr><th>File</th><th>Contents</th></tr>
         <tr><td class="name"><a style="color:var(--brand)" href="../downloads/vanilla/latest/core/index.iife.js" download>core/index.iife.js</a></td><td>Core SDK, exposes <code class="inline">window.CGS</code></td></tr>
-        <tr><td class="name"><a style="color:var(--brand)" href="../downloads/vanilla/latest/core/index.css" download>core/index.css</a></td><td>Core styles</td></tr>
         <tr><td class="name"><a style="color:var(--brand)" href="../downloads/vanilla/latest/components/index.js" download>components/index.js</a></td><td>Components, exposes <code class="inline">window.CGSComponents</code></td></tr>
         <tr><td class="name"><a style="color:var(--brand)" href="../downloads/vanilla/latest/components/index.css" download>components/index.css</a></td><td>Component styles</td></tr>
+        <tr><td class="name"><a style="color:var(--brand)" href="../downloads/vanilla/latest/articlereader/index.js" download>articlereader/index.js</a></td><td>Article reading engine, used by <code class="inline">cgsComponents.articleReader()</code></td></tr>
+        <tr><td class="name"><a style="color:var(--brand)" href="../downloads/vanilla/latest/articlereader/index.css" download>articlereader/index.css</a></td><td>Article reader styles</td></tr>
+        <tr><td class="name"><a style="color:var(--brand)" href="../downloads/vanilla/latest/articlereader/index.d.ts" download>articlereader/index.d.ts</a></td><td>Article reader TypeScript declarations</td></tr>
+        <tr><td class="name"><a style="color:var(--brand)" href="../downloads/vanilla/latest/pdfreader/index.js" download>pdfreader/index.js</a></td><td>PDF reading engine, used by <code class="inline">cgsComponents.pdfReader()</code></td></tr>
+        <tr><td class="name"><a style="color:var(--brand)" href="../downloads/vanilla/latest/pdfreader/index.css" download>pdfreader/index.css</a></td><td>PDF reader styles</td></tr>
+        <tr><td class="name"><a style="color:var(--brand)" href="../downloads/vanilla/latest/pdfreader/index.d.ts" download>pdfreader/index.d.ts</a></td><td>PDF reader TypeScript declarations</td></tr>
       </table></div>
       <div class="note info">
         <div class="ic">i</div>
-        <p>To pin a version, replace <code class="inline">latest</code> with the desired version number in the URL, for example <code class="inline">https://cafeynfr.github.io/Cafeyn.Group.Solutions-Documentations/downloads/vanilla/v0.2.0/core/index.iife.js</code>.</p>
+        <p>To pin a version, replace <code class="inline">latest</code> with the desired version number in the URL, for example <code class="inline">https://cafeynfr.github.io/Cafeyn.Group.Solutions-Documentations/downloads/vanilla/v1.2.2/core/index.iife.js</code>.</p>
       </div>
 
       <h3 class="sub-h" id="gs-init">2. Initialization</h3>
@@ -550,7 +561,7 @@ app.mount(<span class="tok-str">"#app"</span>);</pre></div>
   useEffect(() =&gt; {
     <span class="tok-kw">async function</span> authenticate() {
       <span class="tok-com">// externalToken comes from YOUR authentication backend</span>
-      <span class="tok-kw">const</span> success = <span class="tok-kw">await</span> CGS.auth.validate(externalToken);
+      <span class="tok-kw">const</span> success = <span class="tok-kw">await</span> CGS.core.auth.validate(externalToken);
       <span class="tok-kw">if</span> (!success) setAuthFailed(<span class="tok-kw">true</span>);
     }
     authenticate();
@@ -571,7 +582,7 @@ app.mount(<span class="tok-str">"#app"</span>);</pre></div>
 
 onMounted(<span class="tok-kw">async</span> () =&gt; {
   <span class="tok-com">// externalToken comes from YOUR authentication backend</span>
-  <span class="tok-kw">const</span> success = <span class="tok-kw">await</span> CGS.auth.validate(externalToken);
+  <span class="tok-kw">const</span> success = <span class="tok-kw">await</span> CGS.core.auth.validate(externalToken);
   <span class="tok-kw">if</span> (!success) authFailed.value = <span class="tok-kw">true</span>;
 });
 <span class="tok-tag">&lt;/script&gt;</span>
@@ -685,7 +696,7 @@ onMounted(<span class="tok-kw">async</span> () =&gt; {
       </table></div>
       <div class="note info">
         <div class="ic">i</div>
-        <p><strong>React</strong>: the <code class="inline">config</code> prop of <code class="inline">&lt;CGSProvider&gt;</code> is only read when the CGS instance is created (it is recreated when <code class="inline">licenseKey</code> or <code class="inline">env</code> change). Updating the prop afterwards has no effect — options that can change at runtime expose a dedicated method, such as <a style="color:var(--brand)" href="#theming-dark"><code class="inline">setTheme()</code></a>. The <code class="inline">CGSConfig</code>, <code class="inline">Config</code> and <code class="inline">Theme</code> types are exported by both <code class="inline">@cafeyn/web-cgs-react</code> and <code class="inline">@cafeyn/web-cgs-vue</code>; <code class="inline">CGSConfig</code> and <code class="inline">Theme</code> by the vanilla build.</p>
+        <p><strong>React</strong>: the <code class="inline">config</code> prop of <code class="inline">&lt;CGSProvider&gt;</code> is only read when the CGS instance is created, once, on the first render of the provider — the same goes for <code class="inline">licenseKey</code> and <code class="inline">env</code>. Updating these props afterwards has no effect — options that can change at runtime expose a dedicated method, such as <a style="color:var(--brand)" href="#theming-dark"><code class="inline">setTheme()</code></a>. The <code class="inline">CGSConfig</code>, <code class="inline">Config</code> and <code class="inline">Theme</code> types are exported by both <code class="inline">@cafeyn/web-cgs-react</code> and <code class="inline">@cafeyn/web-cgs-vue</code>; <code class="inline">CGSConfig</code> and <code class="inline">Theme</code> by the vanilla build.</p>
       </div>
     </section>
 
@@ -769,6 +780,108 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
       <div class="prose"><p><code class="inline">ArticleReader</code> and <code class="inline">PDFReader</code> manage their own reading theme through their <code class="inline">ambient</code> option (see <a href="#reader-article">Article Reader</a> and <a href="#reader-pdf">PDF Reader</a>). While a reader is open, it writes its current reading theme to <code class="inline">cgs-data-theme</code> on <code class="inline">&lt;html&gt;</code> (on open, on each change in its picker, and on system changes in <code class="inline">"auto"</code>), so the CGS components around it follow the reader. Use <code class="inline">ambient.callback</code> if your own application theme should follow it too.</p></div>
     </section>
 
+    <!-- ================= EVENTS ================= -->
+    <section id="events">
+      <div class="eyebrow">Customization</div>
+      <h2>Events</h2>
+      <p class="dek">Components and readers send an event (a <em>trigger</em>) when the user clicks them and, in the readers, when content is displayed or the zoom or table of contents changes. Use them for analytics, or to replace a link's navigation with your own routing.</p>
+
+      <h3 class="sub-h" id="events-listen">Listening to events</h3>
+      <div class="prose"><p>Each event type is a dedicated prop or event of the component: <code class="inline">issue.click</code> becomes <code class="inline">onIssueClick</code> in JavaScript and React, and <code class="inline">@issue-click</code> in Vue. Listen on the component you mount: events sent by its nested cells and sections reach it. The handler receives the trigger object.</p></div>
+      <div class="code-tabs">
+        <div class="snippet-tabbar">
+          <button class="tab-btn" data-fw="vanilla" aria-pressed="true"><span class="fw-dot"></span>JavaScript</button>
+          <button class="tab-btn" data-fw="react" aria-pressed="false"><span class="fw-dot"></span>React</button>
+          <button class="tab-btn" data-fw="vue" aria-pressed="false"><span class="fw-dot"></span>Vue</button>
+        </div>
+        <div class="snippet-group" data-fw="react">
+          <div class="snippet"><div class="bar"><span class="fname">Archives.tsx</span></div><pre><span class="tok-tag">&lt;IssueSection</span>
+  <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/pdf-reader/"</span>
+  <span class="tok-attr">filter</span>={{ ids: [<span class="tok-str">"17"</span>, <span class="tok-str">"22"</span>, <span class="tok-str">"41"</span>] }}
+  <span class="tok-attr">onIssueClick</span>={(trigger) =&gt;
+    analytics.track(<span class="tok-str">"issue_click"</span>, { id: trigger.issue.id, sectionIndex: trigger.sectionIndex })
+  }
+<span class="tok-tag">/&gt;</span></pre></div>
+        </div>
+        <div class="snippet-group" data-fw="vue">
+          <div class="snippet"><div class="bar"><span class="fname">Archives.vue</span></div><pre><span class="tok-tag">&lt;script</span> <span class="tok-attr">setup</span> <span class="tok-attr">lang</span>=<span class="tok-str">"ts"</span><span class="tok-tag">&gt;</span>
+<span class="tok-kw">import</span> <span class="tok-kw">type</span> { CGSTriggerOf } <span class="tok-kw">from</span> <span class="tok-str">"@cafeyn/web-cgs-core"</span>;
+
+<span class="tok-kw">function</span> onIssueClick(trigger: CGSTriggerOf&lt;<span class="tok-str">"issue.click"</span>&gt;) {
+  analytics.track(<span class="tok-str">"issue_click"</span>, { id: trigger.issue.id, sectionIndex: trigger.sectionIndex });
+}
+<span class="tok-tag">&lt;/script&gt;</span>
+
+<span class="tok-tag">&lt;template&gt;</span>
+  <span class="tok-tag">&lt;IssueSection</span>
+    <span class="tok-attr">base-url</span>=<span class="tok-str">"/pdf-reader/"</span>
+    <span class="tok-attr">:filter</span>=<span class="tok-str">"{ ids: ['17', '22', '41'] }"</span>
+    <span class="tok-attr">@issue-click</span>=<span class="tok-str">"onIssueClick"</span>
+  <span class="tok-tag">/&gt;</span>
+<span class="tok-tag">&lt;/template&gt;</span></pre></div>
+        </div>
+        <div class="snippet-group active" data-fw="vanilla">
+          <div class="snippet"><div class="bar"><span class="fname">index.html</span></div><pre>cgsComponents.issueSection({
+  selector: <span class="tok-str">"issue-archives"</span>,
+  baseUrl: <span class="tok-str">"/pdf-reader/"</span>,
+  filter: { ids: [<span class="tok-str">"17"</span>, <span class="tok-str">"22"</span>, <span class="tok-str">"41"</span>] },
+  onIssueClick: (trigger) =&gt;
+    analytics.track(<span class="tok-str">"issue_click"</span>, { id: trigger.issue.id, sectionIndex: trigger.sectionIndex }),
+});</pre></div>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="props">
+        <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+        <tr><td class="name">type</td><td class="type">string</td><td>Event type, e.g. <code class="inline">"issue.click"</code>.</td></tr>
+        <tr><td class="name">issue / article / page / box…</td><td class="type">object | number</td><td>What the event is about — see the <a href="#events-reference">Event reference</a>. Issues and articles are a <code class="inline">CGSTriggerContent</code>: <code class="inline">{ id, title, publicationId? }</code>.</td></tr>
+        <tr><td class="name">href</td><td class="type">string</td><td>Link followed by the click, on events that navigate (<code class="inline">issue.click</code>, <code class="inline">issue.locked</code>, <code class="inline">article.click</code>…).</td></tr>
+        <tr><td class="name">section</td><td class="type">{ id?, title? }?</td><td>Section containing the click: <code class="inline">title</code> is the section title, <code class="inline">id</code> the block id inside a <a href="#comp-skeleton">Skeleton</a>. Undefined outside a section.</td></tr>
+        <tr><td class="name">sectionIndex</td><td class="type">number?</td><td>Index of the clicked item in its section (0 = first). Undefined outside a list.</td></tr>
+        <tr><td class="name">intercept(navigate)</td><td class="type">function</td><td>Only on events with an <code class="inline">href</code> — see <a href="#events-navigation">SPA navigation</a>.</td></tr>
+      </table></div>
+
+      <h3 class="sub-h" id="events-navigation">SPA navigation</h3>
+      <div class="prose"><p>Cells are real links: by default, a click loads <code class="inline">href</code> in the browser. In a single-page application, call <code class="inline">trigger.intercept(navigate)</code> in the handler: the browser navigation is cancelled and <code class="inline">navigate(href)</code> is called instead, so you can route with your own router.</p></div>
+      <div class="snippet"><div class="bar"><span class="fname">onIssueClick — React Router, Vue Router or your own router</span></div><pre>onIssueClick: (trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))</pre></div>
+      <div class="note warn">
+        <div class="ic">!</div>
+        <p>Call <code class="inline">intercept()</code> synchronously in the handler, not after an <code class="inline">await</code>: once the handler returns, the browser has already followed the link. A cmd/ctrl/shift/alt-click (open in a new tab) is never intercepted.</p>
+      </div>
+
+      <h3 class="sub-h" id="events-reference">Event reference</h3>
+      <div class="table-wrap"><table class="props">
+        <tr><th>Event (JavaScript, React · Vue)</th><th>Sent by</th><th>Payload and when</th></tr>
+        <tr><td class="name">onIssueClick, onArticleClick, onCarouselNext… · @issue-click…</td><td class="type">Sections, Skeleton, cells</td><td>Clicks in the components — listed in the Events table of each component.</td></tr>
+        <tr><td class="name">onIssueView · @issue-view</td><td class="type">PDFReader</td><td><code class="inline">issue</code> — the issue is displayed.</td></tr>
+        <tr><td class="name">onIssueShare · @issue-share</td><td class="type">PDFReader</td><td><code class="inline">issue</code>, <code class="inline">platform</code> — click on a share link of the issue.</td></tr>
+        <tr><td class="name">onArticleView · @article-view</td><td class="type">PDFReader</td><td><code class="inline">article</code> — an article of the issue is displayed.</td></tr>
+        <tr><td class="name">onArticleClose · @article-close</td><td class="type">PDFReader</td><td><code class="inline">article</code> — the article is closed, or replaced by another one.</td></tr>
+        <tr><td class="name">onArticleFavoriteAdd · @article-favoriteadd</td><td class="type">ArticleReader, PDFReader, article cells</td><td><code class="inline">article</code> — click on the bookmark icon of an article that is not a favorite yet. In the readers, sent on the click, before your <code class="inline">set</code> callback; the article cells' bookmark button always sends it.</td></tr>
+        <tr><td class="name">onArticleFavoriteRemove · @article-favoriteremove</td><td class="type">ArticleReader, PDFReader, article cells</td><td><code class="inline">article</code> — click on the bookmark icon of an article that is already a favorite, sent on the click, before your <code class="inline">unset</code> callback. Accepted by the article cells but not sent by them yet.</td></tr>
+        <tr><td class="name">onArticleOptions · @article-options</td><td class="type">Article cells</td><td><code class="inline">article</code> — click on the options button of an article cell.</td></tr>
+        <tr><td class="name">onArticleShare · @article-share</td><td class="type">ArticleReader, PDFReader</td><td><code class="inline">article</code>, <code class="inline">platform</code> — click on a share link of an article.</td></tr>
+        <tr><td class="name">onPageView · @page-view</td><td class="type">PDFReader</td><td><code class="inline">page</code>, <code class="inline">totalPages</code>, <code class="inline">isDoublePage</code> — a page is displayed; a double page sends one event per page.</td></tr>
+        <tr><td class="name">onPageZoom · @page-zoom</td><td class="type">PDFReader</td><td><code class="inline">page</code>, <code class="inline">isDoublePage</code> — zoom in from the minimum zoom, once per page displayed.</td></tr>
+        <tr><td class="name">onZoomChange · @zoom-change</td><td class="type">PDFReader</td><td><code class="inline">zoom</code> — any other zoom level change.</td></tr>
+        <tr><td class="name">onPageBookmark · @page-bookmark<br>onPageUnbookmark · @page-unbookmark</td><td class="type">PDFReader</td><td><code class="inline">page</code> — click on the bookmark icon of a page; <code class="inline">unbookmark</code> when it is already bookmarked.</td></tr>
+        <tr><td class="name">onSummaryOpen · @summary-open<br>onSummaryClose · @summary-close</td><td class="type">PDFReader</td><td>— the table of contents is opened or closed.</td></tr>
+        <tr><td class="name">onBoxClick · @box-click</td><td class="type">PDFReader</td><td><code class="inline">box</code> (see <a href="#core-reader">Box</a>) — click on a page enrichment; for a link, the URL is <code class="inline">box.target</code>.</td></tr>
+      </table></div>
+      <div class="prose"><p><code class="inline">platform</code> is one of <code class="inline">"facebook"</code>, <code class="inline">"x"</code>, <code class="inline">"linkedin"</code>, <code class="inline">"email"</code> or <code class="inline">"linkCopied"</code> (link copied to the clipboard).</p></div>
+      <div class="table-wrap"><table class="props">
+        <tr><th>Type</th><th>Shape</th></tr>
+        <tr><td class="name">CGSTrigger</td><td class="type">Union of every event above, discriminated by <code class="inline">type</code>.</td></tr>
+        <tr><td class="name">CGSTriggerOf&lt;T&gt;</td><td class="type">One event by its type, e.g. <code class="inline">CGSTriggerOf&lt;"page.view"&gt;</code> to type a handler.</td></tr>
+        <tr><td class="name">CGSTriggerContent</td><td class="type">{ id: string; title: string; publicationId?: string }</td></tr>
+        <tr><td class="name">CGSTriggerSection</td><td class="type">{ id?: string; title?: string }</td></tr>
+        <tr><td class="name">CGSSharePlatform</td><td class="type">"facebook" | "x" | "linkedin" | "email" | "linkCopied"</td></tr>
+      </table></div>
+      <div class="note info">
+        <div class="ic">i</div>
+        <p>These types are exported by <code class="inline">@cafeyn/web-cgs-core</code>.</p>
+      </div>
+    </section>
+
     <!-- ================= CORE ================= -->
     <section id="core">
       <div class="eyebrow">Core SDK</div>
@@ -786,6 +899,7 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
   videos: Videos
   reader: Reader
   skeletons: Skeletons
+  user: User
 }
 
 <span class="tok-kw">type</span> Env = <span class="tok-str">"development"</span> | <span class="tok-str">"staging"</span> | <span class="tok-str">"preprod"</span> | <span class="tok-str">"production"</span>;</pre></div>
@@ -798,7 +912,8 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
         <tr><th>Method</th><th>Returns</th><th>Description</th></tr>
         <tr><td class="name">validate(externalToken)</td><td class="type">Promise&lt;boolean&gt;</td><td>Exchanges an external token (issued by your backend) for a CGS session; persists the tokens in cookies.</td></tr>
         <tr><td class="name">refresh()</td><td class="type">Promise&lt;boolean&gt;</td><td>Refreshes the session using the stored refresh token. Called automatically by the SDK on a 401 response.</td></tr>
-        <tr><td class="name">logout()</td><td class="type">void</td><td>Clears the local session (cookies + in-memory state).</td></tr>
+        <tr><td class="name">isAuthenticated()</td><td class="type">boolean</td><td>Whether a session (access token) is currently held.</td></tr>
+        <tr><td class="name">logout()</td><td class="type">void</td><td>Clears the local session (cookies + in-memory state) and resets the <a href="#core-user">account rights</a> to empty.</td></tr>
       </table></div>
 
       <h3 class="sub-h" id="core-issues">Issues</h3>
@@ -851,6 +966,7 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
       <div class="table-wrap"><table class="props">
         <tr><th>Method</th><th>Returns</th><th>Description</th></tr>
         <tr><td class="name">getMedia(mediaId)</td><td class="type">Promise&lt;Media&gt;</td><td>A full media entity — the publisher/brand that publishes one or more publications.</td></tr>
+        <tr><td class="name">getCatalog(paging?)</td><td class="type">Promise&lt;MediaContentPage&gt;</td><td>Paginated list of every media available on the point of sale catalogue, returns <code class="inline">MediaShort</code>.</td></tr>
         <tr><td class="name">getMedias(filter, orderBy?, paging?)</td><td class="type">Promise&lt;MediaContentPage&gt;</td><td>Paginated search, returns <code class="inline">MediaShort</code>.</td></tr>
       </table></div>
       <div class="table-wrap"><table class="props">
@@ -953,7 +1069,7 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
       <div class="prose"><p>The <code class="inline">reader</code> module issues a reading <strong>ticket</strong> for an issue — this is the mechanism used internally by <a href="#reader-pdf">PDFReader</a> (see its <a href="#reader-pdf">how-it-works flow</a>) to load an issue's pages, articles and enrichments. You can also call it directly if you are building your own display.</p></div>
       <div class="table-wrap"><table class="props">
         <tr><th>Method</th><th>Returns</th><th>Description</th></tr>
-        <tr><td class="name">getTicket(issueId)</td><td class="type">Promise&lt;Ticket&gt;</td><td>Opens a reading session for an issue.</td></tr>
+        <tr><td class="name">getTicket(issueId)</td><td class="type">Promise&lt;Ticket | undefined&gt;</td><td>Opens a reading session for an issue. Resolves to <code class="inline">undefined</code> if no ticket can be issued (issue not found, access denied).</td></tr>
         <tr><td class="name">getArticles(ticket)</td><td class="type">Promise&lt;Article[]&gt;</td><td>Articles available in the issue — only call this if <code class="inline">ticket.hasArticles</code> is true.</td></tr>
         <tr><td class="name">getEnrichments(ticket)</td><td class="type">Promise&lt;Box[]&gt;</td><td>Interactive areas ("boxes") positioned on the pages — only call this if <code class="inline">ticket.hasEnrichment</code> is true.</td></tr>
         <tr><td class="name">getTiles(ticket)</td><td class="type">Promise&lt;TilesReaderInfo&gt;</td><td>Page image tiles, for progressive rendering of the magazine.</td></tr>
@@ -1016,20 +1132,66 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
 <span class="tok-kw">const</span> enrichments = ticket.hasEnrichment
   ? <span class="tok-kw">await</span> CGS.reader.getEnrichments(ticket.ticket)
   : [];</pre></div>
+
+      <h3 class="sub-h" id="core-user">User · Account rights</h3>
+      <div class="prose"><p>The <code class="inline">user</code> module holds the current user's <strong>account rights</strong>: the content they can access. The SDK keeps them up to date for you — no call is needed in most integrations:</p>
+        <ul>
+          <li>on <code class="inline">new CGS()</code>: fetched if a session exists (<code class="inline">auth.isAuthenticated()</code>), left empty otherwise (anonymous visitor);</li>
+          <li>after a successful <code class="inline">auth.validate()</code>: fetched;</li>
+          <li>on <code class="inline">auth.logout()</code>: reset to empty rights.</li>
+        </ul>
+        <p>Content calls of the SDK (issues, articles, blocks…) resolve only once the user data is loaded, so any content you get from the SDK comes with up-to-date rights.</p>
+      </div>
+      <div class="table-wrap"><table class="props">
+        <tr><th>Member</th><th>Returns</th><th>Description</th></tr>
+        <tr><td class="name">accountRights.get()</td><td class="type">AccountRights</td><td>Current rights. Empty until loaded, for an anonymous visitor, or if the fetch failed.</td></tr>
+        <tr><td class="name">accountRights.subscribe(listener)</td><td class="type">() =&gt; void</td><td>Calls <code class="inline">listener(rights)</code> on every change; returns an unsubscribe function. The listener is <strong>not</strong> called with the current value on subscribe: read it with <code class="inline">get()</code>.</td></tr>
+        <tr><td class="name">ready()</td><td class="type">Promise&lt;void&gt;</td><td>Resolves once the user data being loaded (on <code class="inline">new CGS()</code> or after <code class="inline">auth.validate()</code>) is ready; resolves right away when nothing is loading. Never rejects.</td></tr>
+        <tr><td class="name">load()</td><td class="type">Promise&lt;void&gt;</td><td>Loads all the user data (currently the account rights) and updates <code class="inline">ready()</code>. Already called by the SDK: call it yourself only to refresh the user data.</td></tr>
+        <tr><td class="name">reset()</td><td class="type">void</td><td>Clears all the user data: empty rights (no access to anything). Already called by <code class="inline">auth.logout()</code>.</td></tr>
+        <tr><td class="name">getAccountRights()</td><td class="type">Promise&lt;void&gt;</td><td>Fetches the rights only and updates the store, without affecting <code class="inline">ready()</code>. On error, logs a warning and keeps the previous value.</td></tr>
+        <tr><td class="name">hasRight(type, id, publicationId?, rights?)</td><td class="type">boolean</td><td><code class="inline">true</code> if the user has access to the item, <code class="inline">false</code> otherwise. <code class="inline">type</code> is a key of <code class="inline">AccountRights</code>. For <code class="inline">"issueIds"</code> and <code class="inline">"articleIds"</code>, passing <code class="inline">publicationId</code> also grants access when the user has rights on the whole publication. <code class="inline">rights</code> defaults to the current store value.</td></tr>
+      </table></div>
+      <div class="table-wrap"><table class="props">
+        <tr><th>Type</th><th>Shape</th></tr>
+        <tr><td class="name">AccountRights</td><td class="type">{ publicationIds, issueIds, videoIds, podcastIds, articleIds: string[] }</td></tr>
+      </table></div>
+      <div class="note info">
+        <div class="ic">i</div>
+        <p>Content returned by the SDK always comes with loaded rights, so you can call <code class="inline">hasRight</code> on it directly — no loading state to handle. If you render something before any content call, <code class="inline">await CGS.user.ready()</code> first. If the rights can't be fetched, they stay empty: <code class="inline">hasRight</code> returns <code class="inline">false</code> and every item shows as locked.</p>
+      </div>
+      <div class="snippet"><div class="bar"><span class="fname">Example — show a lock on an issue</span></div><pre><span class="tok-kw">const</span> render = () =&gt; {
+  lockBadge.hidden = CGS.user.hasRight(<span class="tok-str">"issueIds"</span>, <span class="tok-str">"17"</span>, <span class="tok-str">"42"</span>);
+};
+
+<span class="tok-kw">await</span> CGS.user.ready();
+render();
+<span class="tok-kw">const</span> unsubscribe = CGS.user.accountRights.subscribe(render);</pre></div>
+      <div class="prose"><p>In <strong>React</strong> and <strong>Vue</strong>, you do not need to subscribe yourself: the CGS context exposes the current rights as <code class="inline">store.user.accountRights</code> (<code class="inline">AccountRights</code>), kept in sync with the core store — a plain value that re-renders your components in React (<code class="inline">useContext(Context)</code>), a read-only <code class="inline">ShallowRef</code> in Vue (<code class="inline">useCgs()</code>).</p></div>
+      <div class="snippet"><div class="bar"><span class="fname">React</span></div><pre><span class="tok-kw">const</span> CGS = useContext(Context);
+
+<span class="tok-kw">const</span> locked = !CGS.core.user.hasRight(
+  <span class="tok-str">"issueIds"</span>, <span class="tok-str">"17"</span>, <span class="tok-str">"42"</span>, CGS.store.user.accountRights,
+);</pre></div>
+      <div class="snippet"><div class="bar"><span class="fname">Vue</span></div><pre><span class="tok-kw">const</span> CGS = useCgs();
+
+<span class="tok-kw">const</span> locked = computed(
+  () =&gt; !CGS.core.user.hasRight(<span class="tok-str">"issueIds"</span>, <span class="tok-str">"17"</span>, <span class="tok-str">"42"</span>, CGS.store.user.accountRights.value),
+);</pre></div>
     </section>
 
     <!-- ================= COMPONENTS ================= -->
     <section id="components-intro">
       <div class="eyebrow">Components</div>
       <h2>Component catalog</h2>
-      <p class="dek">The same 12 components exist in JavaScript, React and Vue, with identical props. Those that query the catalog require the app to have initialized CGS (<a href="#gs-init">step 2</a>); one component is purely presentational. The sections also share a common <a href="#comp-header">header</a>, configured through their <code class="inline">header</code> prop.</p>
+      <p class="dek">The same 14 components exist in JavaScript, React and Vue, with identical props. Those that query the catalog require the app to have initialized CGS (<a href="#gs-init">step 2</a>); one component is purely presentational. The sections also share a common <a href="#comp-header">header</a>, configured through their <code class="inline">header</code> prop.</p>
       <div class="note info"><div class="ic">i</div><p>Each preview is a capture of the component rendered by the <strong>vanilla SDK</strong> with demo data, in the light and dark themes (it follows this page's theme). Use the switch above a preview to compare variants.</p></div>
     </section>
 
     <section id="comp-header">
       <div class="component">
         <div class="component-head"><h4>Section header</h4></div>
-        <p class="desc">Header displayed above <a href="#comp-articlesection">ArticleSection</a>, <a href="#comp-issuesection">IssueSection</a> and <a href="#comp-publicationsection">PublicationSection</a>: title, badge, metadata and optional link. It is not a standalone component — set it through the <code class="inline">header</code> prop of these sections.</p>
+        <p class="desc">Header displayed above <a href="#comp-articlesection">ArticleSection</a>, <a href="#comp-issuesection">IssueSection</a>, <a href="#comp-mediasection">MediaSection</a> and <a href="#comp-publicationsection">PublicationSection</a>: title, badge, metadata and optional link. It is not a standalone component — set it through the <code class="inline">header</code> prop of these sections.</p>
         <div class="preview">
           <div class="preview-bar"><span class="preview-label">Preview</span>
             <div class="variant-switch" role="group" aria-label="variant">
@@ -1053,7 +1215,7 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
           <tr><td class="name">title<span class="req">required</span></td><td class="type">string</td><td>Section title.</td></tr>
           <tr><td class="name">badgeLabel</td><td class="type">string?</td><td>Badge displayed next to the title.</td></tr>
           <tr><td class="name">infos</td><td class="type">string[]?</td><td>List of short metadata items, shown under the title.</td></tr>
-          <tr><td class="name">linkLabel / to</td><td class="type">string?</td><td>Optional link (both fields are required to display it).</td></tr>
+          <tr><td class="name">linkLabel / to</td><td class="type">string?</td><td>Optional link (both fields are required to display it). A click fires the section's <code class="inline">onHeaderLink</code> event (<code class="inline">@header-link</code> in Vue).</td></tr>
           <tr><td class="name">variant</td><td class="type">"default" | "filled"</td><td><a href="#comp-articlesection">ArticleSection</a> only. Visual style — <code class="inline">"filled"</code> shows the title only, uppercase on a tinted background. Default <code class="inline">"default"</code>.</td></tr>
         </table></div>
         <div class="note info">
@@ -1092,7 +1254,8 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">title</td><td class="type">string?</td><td>Main title — optional, the block can be reduced to its button.</td></tr>
           <tr><td class="name">infos</td><td class="type">string[]?</td><td>Short metadata.</td></tr>
-          <tr><td class="name">buttonLabel / to</td><td class="type">string?</td><td>Action button label and target URL (both props are required to display the button).</td></tr>
+          <tr><td class="name">buttonLabel / to</td><td class="type">string?</td><td>Action button label and target URL. The button is displayed when <code class="inline">to</code> is set; <code class="inline">buttonLabel</code> defaults to the translated “Read” label.</td></tr>
+          <tr><td class="name">onButtonClick</td><td class="type">(click: MouseEvent) =&gt; void</td><td>Called when the action button is clicked. In Vue, listen with <code class="inline">@button-click</code>.</td></tr>
         </table></div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
@@ -1158,8 +1321,16 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">articleId<span class="req">required</span></td><td class="type">string</td><td>Article identifier.</td></tr>
-          <tr><td class="name">baseUrl<span class="req">required</span></td><td class="type">string</td><td>Base URL for the generated article links.</td></tr>
+          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL or URL template for the generated article links. Without placeholder, the article id is appended (<code class="inline">/articles/</code> → <code class="inline">/articles/42</code>). Otherwise the placeholders <code class="inline">{articleId}</code>, <code class="inline">{issueId}</code> and <code class="inline">{publicationId}</code> are replaced, e.g. <code class="inline">/reader/{articleId}?issue={issueId}</code>. Placeholder values are URL-encoded; an appended id is used as is. An article may have no issue or publication: such a placeholder is rendered empty and logs a console warning. Defaults to <code class="inline">""</code>: the link is then the bare id, relative to the current page (<code class="inline">42</code>).</td></tr>
           <tr><td class="name">variant</td><td class="type">"leading" | "standard" | "rich" | "timeline"</td><td>Visual template — default <code class="inline">"standard"</code>.</td></tr>
+        </table></div>
+        <h4 class="sub-h4">Events</h4>
+        <p class="desc"><code class="inline">trigger.intercept((href) =&gt; …)</code> replaces the link's browser navigation with your own routing (call it synchronously in the handler; it does nothing on a cmd/ctrl/shift/alt-click, which opens a new tab).</p>
+        <div class="table-wrap"><table class="props">
+          <tr><th>JavaScript · React</th><th>Vue</th><th>Fired when</th><th>Trigger</th></tr>
+          <tr><td class="name">onArticleClick</td><td class="type">@article-click</td><td>An article title is clicked.</td><td class="type">{ type: "article.click", article: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onArticleFavoriteAdd</td><td class="type">@article-favoriteadd</td><td>The bookmark button of an article cell is clicked (when the cell displays it).</td><td class="type">{ type: "article.favoriteadd", article: { id, title, publicationId? } }</td></tr>
+          <tr><td class="name">onArticleOptions</td><td class="type">@article-options</td><td>The options button of an article cell is clicked (when the cell displays it).</td><td class="type">{ type: "article.options", article: { id, title, publicationId? } }</td></tr>
         </table></div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
@@ -1167,13 +1338,25 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
             <button class="tab-btn" data-fw="react" aria-pressed="false"><span class="fw-dot"></span>React</button>
             <button class="tab-btn" data-fw="vue" aria-pressed="false"><span class="fw-dot"></span>Vue</button>
           </div>
-          <div class="snippet-group" data-fw="react"><div class="snippet"><pre><span class="tok-tag">&lt;ArticleCell</span> <span class="tok-attr">articleId</span>=<span class="tok-str">"cafeyn-la-croix-238-p2"</span> <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/articles/"</span> <span class="tok-attr">variant</span>=<span class="tok-str">"rich"</span> <span class="tok-tag">/&gt;</span></pre></div></div>
-          <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;ArticleCell</span> <span class="tok-attr">article-id</span>=<span class="tok-str">"cafeyn-la-croix-238-p2"</span> <span class="tok-attr">base-url</span>=<span class="tok-str">"/articles/"</span> <span class="tok-attr">variant</span>=<span class="tok-str">"rich"</span> <span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group" data-fw="react"><div class="snippet"><pre><span class="tok-tag">&lt;ArticleCell</span>
+  <span class="tok-attr">articleId</span>=<span class="tok-str">"cafeyn-la-croix-238-p2"</span>
+  <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/articles/"</span>
+  <span class="tok-attr">variant</span>=<span class="tok-str">"rich"</span>
+  <span class="tok-attr">onArticleClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
+<span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;ArticleCell</span>
+  <span class="tok-attr">article-id</span>=<span class="tok-str">"cafeyn-la-croix-238-p2"</span>
+  <span class="tok-attr">base-url</span>=<span class="tok-str">"/articles/"</span>
+  <span class="tok-attr">variant</span>=<span class="tok-str">"rich"</span>
+  <span class="tok-attr">@article-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
+<span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.articleCell({
   selector: <span class="tok-str">"featured-article"</span>,
   articleId: <span class="tok-str">"cafeyn-la-croix-238-p2"</span>,
   baseUrl: <span class="tok-str">"/articles/"</span>,
   variant: <span class="tok-str">"rich"</span>,
+  <span class="tok-com">// intercept: route the link with your app's router</span>
+  onArticleClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
 });</pre></div></div>
         </div>
       </div>
@@ -1209,13 +1392,24 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">filter<span class="req">required</span></td><td class="type">ArticleFilter</td><td>Search criteria (see <a href="#core-articles">Core → Articles</a>).</td></tr>
-          <tr><td class="name">baseUrl<span class="req">required</span></td><td class="type">string</td><td>Base URL for the generated links.</td></tr>
+          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL or URL template for the generated article links. Without placeholder, the article id is appended (<code class="inline">/articles/</code> → <code class="inline">/articles/42</code>). Otherwise the placeholders <code class="inline">{articleId}</code>, <code class="inline">{issueId}</code> and <code class="inline">{publicationId}</code> are replaced, e.g. <code class="inline">/reader/{articleId}?issue={issueId}</code>. Placeholder values are URL-encoded; an appended id is used as is. An article may have no issue or publication: such a placeholder is rendered empty and logs a console warning. Defaults to <code class="inline">""</code>: the link is then the bare id, relative to the current page (<code class="inline">42</code>).</td></tr>
           <tr><td class="name">orderBy</td><td class="type">ArticleSort[]?</td><td>Result sorting.</td></tr>
           <tr><td class="name">paging</td><td class="type">{ limit?, pageToken? }</td><td>Initial pagination.</td></tr>
           <tr><td class="name">loadMore</td><td class="type">boolean?</td><td>Enables infinite scroll — ignored with <code class="inline">gridLayout: "horizontal"</code>.</td></tr>
           <tr><td class="name">header</td><td class="type">{ title, badgeLabel?, infos?, linkLabel?, to?, variant? }?</td><td>Optional section header — see <a href="#comp-header">Section header</a>, <code class="inline">variant</code> included.</td></tr>
           <tr><td class="name">gridLayout</td><td class="type">"vertical" | "horizontal"</td><td>Layout — default <code class="inline">"vertical"</code> (1 to 3 columns depending on the container width); <code class="inline">"horizontal"</code> shows a scrollable carousel with navigation buttons.</td></tr>
           <tr><td class="name">variant</td><td class="type">"leading" | "standard" | "rich" | "timeline"</td><td>Cell template — default <code class="inline">"standard"</code>. <code class="inline">"timeline"</code> always renders a single column (max. 568px).</td></tr>
+        </table></div>
+        <h4 class="sub-h4">Events</h4>
+        <p class="desc">Every trigger also has <code class="inline">section</code> (the section header title) and <code class="inline">sectionIndex</code> (position of the clicked cell in the section, from 0). <code class="inline">trigger.intercept((href) =&gt; …)</code> replaces the link's browser navigation with your own routing (call it synchronously in the handler; it does nothing on a cmd/ctrl/shift/alt-click, which opens a new tab).</p>
+        <div class="table-wrap"><table class="props">
+          <tr><th>JavaScript · React</th><th>Vue</th><th>Fired when</th><th>Trigger</th></tr>
+          <tr><td class="name">onArticleClick</td><td class="type">@article-click</td><td>An article title is clicked.</td><td class="type">{ type: "article.click", article: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onArticleFavoriteAdd</td><td class="type">@article-favoriteadd</td><td>The bookmark button of an article cell is clicked (when the cell displays it).</td><td class="type">{ type: "article.favoriteadd", article: { id, title, publicationId? } }</td></tr>
+          <tr><td class="name">onArticleOptions</td><td class="type">@article-options</td><td>The options button of an article cell is clicked (when the cell displays it).</td><td class="type">{ type: "article.options", article: { id, title, publicationId? } }</td></tr>
+          <tr><td class="name">onHeaderLink</td><td class="type">@header-link</td><td>The header link is clicked (displayed when <code class="inline">header.to</code> is set).</td><td class="type">{ type: "header.link", title, href }</td></tr>
+          <tr><td class="name">onCarouselPrevious</td><td class="type">@carousel-previous</td><td>The carousel's previous button is clicked (<code class="inline">&quot;horizontal&quot;</code> layout).</td><td class="type">{ type: "carousel.previous" }</td></tr>
+          <tr><td class="name">onCarouselNext</td><td class="type">@carousel-next</td><td>The carousel's next button is clicked (<code class="inline">&quot;horizontal&quot;</code> layout).</td><td class="type">{ type: "carousel.next" }</td></tr>
         </table></div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
@@ -1230,6 +1424,10 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
   <span class="tok-attr">paging</span>={{ limit: <span class="tok-str">12</span> }}
   <span class="tok-attr">gridLayout</span>=<span class="tok-str">"horizontal"</span>
   <span class="tok-attr">variant</span>=<span class="tok-str">"rich"</span>
+  <span class="tok-attr">onArticleClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
+  <span class="tok-attr">onHeaderLink</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
+  <span class="tok-attr">onCarouselPrevious</span>={(trigger) =&gt; console.log(trigger.type)}
+  <span class="tok-attr">onCarouselNext</span>={(trigger) =&gt; console.log(trigger.type)}
 <span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;ArticleSection</span>
   <span class="tok-attr">:header</span>=<span class="tok-str">"{ title: 'Latest articles', linkLabel: 'See all', to: '/articles' }"</span>
@@ -1238,6 +1436,10 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
   <span class="tok-attr">:paging</span>=<span class="tok-str">"{ limit: 12 }"</span>
   <span class="tok-attr">grid-layout</span>=<span class="tok-str">"horizontal"</span>
   <span class="tok-attr">variant</span>=<span class="tok-str">"rich"</span>
+  <span class="tok-attr">@article-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
+  <span class="tok-attr">@header-link</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
+  <span class="tok-attr">@carousel-previous</span>=<span class="tok-str">"(trigger) =&gt; console.log(trigger.type)"</span>
+  <span class="tok-attr">@carousel-next</span>=<span class="tok-str">"(trigger) =&gt; console.log(trigger.type)"</span>
 <span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.articleSection({
   selector: <span class="tok-str">"latest-articles"</span>,
@@ -1247,6 +1449,11 @@ cgsComponents.setTheme(<span class="tok-str">"dark"</span>); <span class="tok-co
   paging: { limit: <span class="tok-str">12</span> },
   gridLayout: <span class="tok-str">"horizontal"</span>,
   variant: <span class="tok-str">"rich"</span>,
+  <span class="tok-com">// intercept: route the link with your app's router</span>
+  onArticleClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
+  onHeaderLink: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
+  onCarouselPrevious: (trigger) =&gt; console.log(trigger.type),
+  onCarouselNext: (trigger) =&gt; console.log(trigger.type),
 });
 
 <span class="tok-com">// a single-column feed with a filled header</span>
@@ -1292,8 +1499,15 @@ cgsComponents.articleSection({
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">issueId<span class="req">required</span></td><td class="type">string</td><td>Issue identifier.</td></tr>
-          <tr><td class="name">baseUrl<span class="req">required</span></td><td class="type">string</td><td>Base URL for the generated links.</td></tr>
+          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL or URL template for the generated link. Without placeholder, the issue id is appended (<code class="inline">/pdf-reader/</code> → <code class="inline">/pdf-reader/17</code>). Otherwise the placeholders <code class="inline">{issueId}</code> and <code class="inline">{publicationId}</code> are replaced, e.g. <code class="inline">/publication/{publicationId}/{issueId}</code>. Placeholder values are URL-encoded; an appended id is used as is. Defaults to <code class="inline">""</code>: the link is then the bare id, relative to the current page (<code class="inline">17</code>).</td></tr>
           <tr><td class="name">variant</td><td class="type">"branded" | "rich" | "standard"</td><td>Visual template — default <code class="inline">"standard"</code>.</td></tr>
+        </table></div>
+        <h4 class="sub-h4">Events</h4>
+        <p class="desc"><code class="inline">trigger.intercept((href) =&gt; …)</code> replaces the link's browser navigation with your own routing (call it synchronously in the handler; it does nothing on a cmd/ctrl/shift/alt-click, which opens a new tab).</p>
+        <div class="table-wrap"><table class="props">
+          <tr><th>JavaScript · React</th><th>Vue</th><th>Fired when</th><th>Trigger</th></tr>
+          <tr><td class="name">onIssueClick</td><td class="type">@issue-click</td><td>An issue title is clicked.</td><td class="type">{ type: "issue.click", issue: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onIssueLocked</td><td class="type">@issue-locked</td><td>A locked issue title (padlock shown) is clicked, instead of <code class="inline">issue.click</code>. Call <code class="inline">intercept</code> to open your paywall; otherwise the link is followed.</td><td class="type">{ type: "issue.locked", issue: { id, title, publicationId? }, href }</td></tr>
         </table></div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
@@ -1301,13 +1515,25 @@ cgsComponents.articleSection({
             <button class="tab-btn" data-fw="react" aria-pressed="false"><span class="fw-dot"></span>React</button>
             <button class="tab-btn" data-fw="vue" aria-pressed="false"><span class="fw-dot"></span>Vue</button>
           </div>
-          <div class="snippet-group" data-fw="react"><div class="snippet"><pre><span class="tok-tag">&lt;IssueCell</span> <span class="tok-attr">issueId</span>=<span class="tok-str">"17"</span> <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/pdf-reader/"</span> <span class="tok-attr">variant</span>=<span class="tok-str">"rich"</span> <span class="tok-tag">/&gt;</span></pre></div></div>
-          <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;IssueCell</span> <span class="tok-attr">issue-id</span>=<span class="tok-str">"17"</span> <span class="tok-attr">base-url</span>=<span class="tok-str">"/pdf-reader/"</span> <span class="tok-attr">variant</span>=<span class="tok-str">"rich"</span> <span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group" data-fw="react"><div class="snippet"><pre><span class="tok-tag">&lt;IssueCell</span>
+  <span class="tok-attr">issueId</span>=<span class="tok-str">"17"</span>
+  <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/pdf-reader/"</span>
+  <span class="tok-attr">variant</span>=<span class="tok-str">"rich"</span>
+  <span class="tok-attr">onIssueClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
+<span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;IssueCell</span>
+  <span class="tok-attr">issue-id</span>=<span class="tok-str">"17"</span>
+  <span class="tok-attr">base-url</span>=<span class="tok-str">"/pdf-reader/"</span>
+  <span class="tok-attr">variant</span>=<span class="tok-str">"rich"</span>
+  <span class="tok-attr">@issue-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
+<span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.issueCell({
   selector: <span class="tok-str">"issue-17"</span>,
   issueId: <span class="tok-str">"17"</span>,
   baseUrl: <span class="tok-str">"/pdf-reader/"</span>,
   variant: <span class="tok-str">"rich"</span>,
+  <span class="tok-com">// intercept: route the link with your app's router</span>
+  onIssueClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
 });</pre></div></div>
         </div>
       </div>
@@ -1338,7 +1564,7 @@ cgsComponents.articleSection({
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">filter<span class="req">required</span></td><td class="type">IssueFilter</td><td>Search criteria (see <a href="#core-issues">Core → Issues</a>).</td></tr>
-          <tr><td class="name">baseUrl<span class="req">required</span></td><td class="type">string</td><td>Base URL for the generated links.</td></tr>
+          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL or URL template for the generated links. Without placeholder, the issue id is appended (<code class="inline">/pdf-reader/</code> → <code class="inline">/pdf-reader/17</code>). Otherwise the placeholders <code class="inline">{issueId}</code> and <code class="inline">{publicationId}</code> are replaced, e.g. <code class="inline">/publication/{publicationId}/{issueId}</code>. Placeholder values are URL-encoded; an appended id is used as is. Defaults to <code class="inline">""</code>: the link is then the bare id, relative to the current page (<code class="inline">17</code>).</td></tr>
           <tr><td class="name">orderBy</td><td class="type">IssueSort[]?</td><td>Result sorting.</td></tr>
           <tr><td class="name">paging</td><td class="type">{ limit?, pageToken? }</td><td>Initial pagination.</td></tr>
           <tr><td class="name">loadMore</td><td class="type">boolean?</td><td>Enables infinite loading at the end of the carousel — only taken into account when <code class="inline">gridLayout</code> is explicitly set to <code class="inline">"horizontal"</code>.</td></tr>
@@ -1347,6 +1573,20 @@ cgsComponents.articleSection({
           <tr><td class="name">columns</td><td class="type">{ base, md?, lg?, xl? }</td><td>Number of columns (1 to 6) per container breakpoint, for <code class="inline">"vertical"</code> — default <code class="inline">{ base: 2, md: 3, lg: 4, xl: 5 }</code>.</td></tr>
           <tr><td class="name">variant</td><td class="type">"branded" | "rich" | "standard"</td><td>Cell template — default <code class="inline">"standard"</code>.</td></tr>
         </table></div>
+        <h4 class="sub-h4">Events</h4>
+        <p class="desc">Every trigger also has <code class="inline">section</code> (the section header title) and <code class="inline">sectionIndex</code> (position of the clicked cell in the section, from 0). <code class="inline">trigger.intercept((href) =&gt; …)</code> replaces the link's browser navigation with your own routing (call it synchronously in the handler; it does nothing on a cmd/ctrl/shift/alt-click, which opens a new tab).</p>
+        <div class="table-wrap"><table class="props">
+          <tr><th>JavaScript · React</th><th>Vue</th><th>Fired when</th><th>Trigger</th></tr>
+          <tr><td class="name">onIssueClick</td><td class="type">@issue-click</td><td>An issue title is clicked.</td><td class="type">{ type: "issue.click", issue: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onIssueLocked</td><td class="type">@issue-locked</td><td>A locked issue title (padlock shown) is clicked, instead of <code class="inline">issue.click</code>. Call <code class="inline">intercept</code> to open your paywall; otherwise the link is followed.</td><td class="type">{ type: "issue.locked", issue: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onHeaderLink</td><td class="type">@header-link</td><td>The header link is clicked (displayed when <code class="inline">header.to</code> is set).</td><td class="type">{ type: "header.link", title, href }</td></tr>
+          <tr><td class="name">onCarouselPrevious</td><td class="type">@carousel-previous</td><td>The carousel's previous button is clicked (<code class="inline">&quot;horizontal&quot;</code> layout).</td><td class="type">{ type: "carousel.previous" }</td></tr>
+          <tr><td class="name">onCarouselNext</td><td class="type">@carousel-next</td><td>The carousel's next button is clicked (<code class="inline">&quot;horizontal&quot;</code> layout).</td><td class="type">{ type: "carousel.next" }</td></tr>
+        </table></div>
+        <div class="note info">
+          <div class="ic">i</div>
+          <p>Issues the user has no access to show a lock badge on their cover, based on the <a href="#core-user">account rights</a> (access to the issue itself or to its publication). The same applies to <a href="#comp-issuecell">IssueCell</a>.</p>
+        </div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
             <button class="tab-btn" data-fw="vanilla" aria-pressed="true"><span class="fw-dot"></span>JavaScript</button>
@@ -1358,12 +1598,14 @@ cgsComponents.articleSection({
   <span class="tok-attr">filter</span>={{ ids: [<span class="tok-str">"17"</span>, <span class="tok-str">"22"</span>, <span class="tok-str">"41"</span>] }}
   <span class="tok-attr">gridLayout</span>=<span class="tok-str">"vertical"</span>
   <span class="tok-attr">columns</span>={{ base: <span class="tok-str">2</span>, md: <span class="tok-str">3</span>, lg: <span class="tok-str">4</span>, xl: <span class="tok-str">6</span> }}
+  <span class="tok-attr">onIssueClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
 <span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;IssueSection</span>
   <span class="tok-attr">base-url</span>=<span class="tok-str">"/pdf-reader/"</span>
   <span class="tok-attr">:filter</span>=<span class="tok-str">"{ ids: ['17', '22', '41'] }"</span>
   <span class="tok-attr">grid-layout</span>=<span class="tok-str">"vertical"</span>
   <span class="tok-attr">:columns</span>=<span class="tok-str">"{ base: 2, md: 3, lg: 4, xl: 6 }"</span>
+  <span class="tok-attr">@issue-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
 <span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.issueSection({
   selector: <span class="tok-str">"issue-archives"</span>,
@@ -1371,6 +1613,8 @@ cgsComponents.articleSection({
   filter: { ids: [<span class="tok-str">"17"</span>, <span class="tok-str">"22"</span>, <span class="tok-str">"41"</span>] },
   gridLayout: <span class="tok-str">"vertical"</span>,
   columns: { base: <span class="tok-str">2</span>, md: <span class="tok-str">3</span>, lg: <span class="tok-str">4</span>, xl: <span class="tok-str">6</span> },
+  <span class="tok-com">// intercept: route the link with your app's router</span>
+  onIssueClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
 });</pre></div></div>
         </div>
       </div>
@@ -1401,9 +1645,16 @@ cgsComponents.articleSection({
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">issueId<span class="req">required</span></td><td class="type">string</td><td>Issue identifier.</td></tr>
-          <tr><td class="name">baseUrl<span class="req">required</span></td><td class="type">string</td><td>Base URL for the generated links — the button points to <code class="inline">baseUrl + issueId</code>.</td></tr>
-          <tr><td class="name">buttonLabel</td><td class="type">string?</td><td>Action button label — no button without it.</td></tr>
+          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL or URL template for the button link. Without placeholder, the issue id is appended (<code class="inline">/pdf-reader/</code> → <code class="inline">/pdf-reader/17</code>). Otherwise the placeholders <code class="inline">{issueId}</code> and <code class="inline">{publicationId}</code> are replaced, e.g. <code class="inline">/publication/{publicationId}/{issueId}</code>. Placeholder values are URL-encoded; an appended id is used as is. Defaults to <code class="inline">""</code>: the button then links to the bare issue id, relative to the current page.</td></tr>
+          <tr><td class="name">buttonLabel</td><td class="type">string?</td><td>Label of the button that opens the issue — defaults to the translated “Read” label.</td></tr>
           <tr><td class="name">noTitle</td><td class="type">boolean?</td><td>Hides the issue title below the cover.</td></tr>
+        </table></div>
+        <h4 class="sub-h4">Events</h4>
+        <p class="desc"><code class="inline">trigger.intercept((href) =&gt; …)</code> replaces the link's browser navigation with your own routing (call it synchronously in the handler; it does nothing on a cmd/ctrl/shift/alt-click, which opens a new tab).</p>
+        <div class="table-wrap"><table class="props">
+          <tr><th>JavaScript · React</th><th>Vue</th><th>Fired when</th><th>Trigger</th></tr>
+          <tr><td class="name">onIssueClick</td><td class="type">@issue-click</td><td>The read button is clicked.</td><td class="type">{ type: "issue.click", issue: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onIssueLocked</td><td class="type">@issue-locked</td><td>The read button of a locked issue (padlock shown) is clicked, instead of <code class="inline">issue.click</code>. Call <code class="inline">intercept</code> to open your paywall; otherwise the link is followed.</td><td class="type">{ type: "issue.locked", issue: { id, title, publicationId? }, href }</td></tr>
         </table></div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
@@ -1411,13 +1662,25 @@ cgsComponents.articleSection({
             <button class="tab-btn" data-fw="react" aria-pressed="false"><span class="fw-dot"></span>React</button>
             <button class="tab-btn" data-fw="vue" aria-pressed="false"><span class="fw-dot"></span>Vue</button>
           </div>
-          <div class="snippet-group" data-fw="react"><div class="snippet"><pre><span class="tok-tag">&lt;IssueHighlighted</span> <span class="tok-attr">issueId</span>=<span class="tok-str">"17"</span> <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/pdf-reader/"</span> <span class="tok-attr">buttonLabel</span>=<span class="tok-str">"Read this issue"</span> <span class="tok-tag">/&gt;</span></pre></div></div>
-          <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;IssueHighlighted</span> <span class="tok-attr">issue-id</span>=<span class="tok-str">"17"</span> <span class="tok-attr">base-url</span>=<span class="tok-str">"/pdf-reader/"</span> <span class="tok-attr">button-label</span>=<span class="tok-str">"Read this issue"</span> <span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group" data-fw="react"><div class="snippet"><pre><span class="tok-tag">&lt;IssueHighlighted</span>
+  <span class="tok-attr">issueId</span>=<span class="tok-str">"17"</span>
+  <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/pdf-reader/"</span>
+  <span class="tok-attr">buttonLabel</span>=<span class="tok-str">"Read this issue"</span>
+  <span class="tok-attr">onIssueClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
+<span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;IssueHighlighted</span>
+  <span class="tok-attr">issue-id</span>=<span class="tok-str">"17"</span>
+  <span class="tok-attr">base-url</span>=<span class="tok-str">"/pdf-reader/"</span>
+  <span class="tok-attr">button-label</span>=<span class="tok-str">"Read this issue"</span>
+  <span class="tok-attr">@issue-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
+<span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.issueHighlighted({
   selector: <span class="tok-str">"cover-issue"</span>,
   issueId: <span class="tok-str">"17"</span>,
   baseUrl: <span class="tok-str">"/pdf-reader/"</span>,
   buttonLabel: <span class="tok-str">"Read this issue"</span>,
+  <span class="tok-com">// intercept: route the link with your app's router</span>
+  onIssueClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
 });</pre></div></div>
         </div>
       </div>
@@ -1440,11 +1703,20 @@ cgsComponents.articleSection({
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">issueId<span class="req">required</span></td><td class="type">string</td><td>Identifier of the parent issue.</td></tr>
-          <tr><td class="name">baseUrl<span class="req">required</span></td><td class="type">string</td><td>Base URL for the generated links.</td></tr>
+          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL or URL template for the generated links. Without placeholder, the issue id is appended (<code class="inline">/pdf-reader/</code> → <code class="inline">/pdf-reader/17</code>). Otherwise the placeholders <code class="inline">{issueId}</code> and <code class="inline">{publicationId}</code> are replaced, e.g. <code class="inline">/publication/{publicationId}/{issueId}</code>. Placeholder values are URL-encoded; an appended id is used as is. Defaults to <code class="inline">""</code>: the link is then the bare id, relative to the current page (<code class="inline">17</code>).</td></tr>
           <tr><td class="name">header</td><td class="type">{ title: string }?</td><td>Optional section title.</td></tr>
           <tr><td class="name">paging</td><td class="type">{ limit?, pageToken? }</td><td>Pagination.</td></tr>
           <tr><td class="name">gridLayout</td><td class="type">"horizontal" | "vertical"</td><td>Layout — default <code class="inline">"horizontal"</code>.</td></tr>
           <tr><td class="name">columns</td><td class="type">{ base, md?, lg?, xl? }</td><td>Columns per breakpoint for <code class="inline">"vertical"</code> — same as <a href="#comp-issuesection">IssueSection</a>.</td></tr>
+        </table></div>
+        <h4 class="sub-h4">Events</h4>
+        <p class="desc">Every trigger also has <code class="inline">section</code> (the section header title) and <code class="inline">sectionIndex</code> (position of the clicked cell in the section, from 0). <code class="inline">trigger.intercept((href) =&gt; …)</code> replaces the link's browser navigation with your own routing (call it synchronously in the handler; it does nothing on a cmd/ctrl/shift/alt-click, which opens a new tab).</p>
+        <div class="table-wrap"><table class="props">
+          <tr><th>JavaScript · React</th><th>Vue</th><th>Fired when</th><th>Trigger</th></tr>
+          <tr><td class="name">onIssueClick</td><td class="type">@issue-click</td><td>An issue title is clicked.</td><td class="type">{ type: "issue.click", issue: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onIssueLocked</td><td class="type">@issue-locked</td><td>A locked issue title (padlock shown) is clicked, instead of <code class="inline">issue.click</code>. Call <code class="inline">intercept</code> to open your paywall; otherwise the link is followed.</td><td class="type">{ type: "issue.locked", issue: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onCarouselPrevious</td><td class="type">@carousel-previous</td><td>The carousel's previous button is clicked (<code class="inline">&quot;horizontal&quot;</code> layout).</td><td class="type">{ type: "carousel.previous" }</td></tr>
+          <tr><td class="name">onCarouselNext</td><td class="type">@carousel-next</td><td>The carousel's next button is clicked (<code class="inline">&quot;horizontal&quot;</code> layout).</td><td class="type">{ type: "carousel.next" }</td></tr>
         </table></div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
@@ -1456,17 +1728,126 @@ cgsComponents.articleSection({
   <span class="tok-attr">issueId</span>=<span class="tok-str">"211"</span>
   <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/pdf-reader/"</span>
   <span class="tok-attr">header</span>={{ title: <span class="tok-str">"With this issue"</span> }}
+  <span class="tok-attr">onIssueClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
+  <span class="tok-attr">onCarouselPrevious</span>={(trigger) =&gt; console.log(trigger.type)}
+  <span class="tok-attr">onCarouselNext</span>={(trigger) =&gt; console.log(trigger.type)}
 <span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;AddInSection</span>
   <span class="tok-attr">issue-id</span>=<span class="tok-str">"211"</span>
   <span class="tok-attr">base-url</span>=<span class="tok-str">"/pdf-reader/"</span>
   <span class="tok-attr">:header</span>=<span class="tok-str">"{ title: 'With this issue' }"</span>
+  <span class="tok-attr">@issue-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
+  <span class="tok-attr">@carousel-previous</span>=<span class="tok-str">"(trigger) =&gt; console.log(trigger.type)"</span>
+  <span class="tok-attr">@carousel-next</span>=<span class="tok-str">"(trigger) =&gt; console.log(trigger.type)"</span>
 <span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.addInSection({
   selector: <span class="tok-str">"issue-addins"</span>,
   issueId: <span class="tok-str">"211"</span>,
   baseUrl: <span class="tok-str">"/pdf-reader/"</span>,
   header: { title: <span class="tok-str">"With this issue"</span> },
+  <span class="tok-com">// intercept: route the link with your app's router</span>
+  onIssueClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
+  onCarouselPrevious: (trigger) =&gt; console.log(trigger.type),
+  onCarouselNext: (trigger) =&gt; console.log(trigger.type),
+});</pre></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comp-mediacell">
+      <div class="component">
+        <div class="component-head"><h4>MediaCell</h4><div class="badges"><span class="ctx-badge needs">Requires CGS</span></div></div>
+        <p class="desc">Displays a single media (the publisher brand, e.g. a newspaper group) as a round logo with its name. It loads the media via <code class="inline">core.medias.getMedia(mediaId)</code>. A shimmer is shown while loading; when the media has no logo, or the logo fails to load, a placeholder icon is shown in the circle.</p>
+        <div class="preview">
+          <div class="preview-bar"><span class="preview-label">Preview</span>
+            <div class="variant-switch" role="group" aria-label="variant">
+              <button type="button" data-v="item" aria-pressed="true">item</button>
+              <button type="button" data-v="inline" aria-pressed="false">inline</button>
+            </div>
+          </div>
+          <div class="preview-stage">
+            <figure class="shot active" data-v="item">
+              <img class="shot-light" src="assets/components/mediacell-item-light.webp" width="120" height="142" alt="MediaCell rendered with the vanilla SDK (item)" loading="lazy">
+              <img class="shot-dark" src="assets/components/mediacell-item-dark.webp" width="120" height="142" alt="MediaCell rendered with the vanilla SDK (item)" loading="lazy">
+            </figure>
+            <figure class="shot" data-v="inline">
+              <img class="shot-light" src="assets/components/mediacell-inline-light.webp" width="398" height="103" alt="MediaCell rendered with the vanilla SDK (inline)" loading="lazy">
+              <img class="shot-dark" src="assets/components/mediacell-inline-dark.webp" width="398" height="103" alt="MediaCell rendered with the vanilla SDK (inline)" loading="lazy">
+            </figure>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="props">
+          <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="name">mediaId<span class="req">required</span></td><td class="type">string</td><td>Media identifier.</td></tr>
+          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL or URL template for the generated link. Without placeholder, the media id is appended (<code class="inline">/media/</code> → <code class="inline">/media/5</code>); otherwise <code class="inline">{mediaId}</code> is replaced, e.g. <code class="inline">/brands/{mediaId}</code>. Placeholder values are URL-encoded; an appended id is used as is. Defaults to <code class="inline">""</code>: the link is then the bare id, relative to the current page (<code class="inline">5</code>).</td></tr>
+          <tr><td class="name">variant</td><td class="type">"item" | "inline"</td><td>Visual template — default <code class="inline">"item"</code> (round logo with the name below, 2 lines max); <code class="inline">"inline"</code> is a full-width horizontal row.</td></tr>
+        </table></div>
+        <div class="code-tabs">
+          <div class="snippet-tabbar">
+            <button class="tab-btn" data-fw="vanilla" aria-pressed="true"><span class="fw-dot"></span>JavaScript</button>
+            <button class="tab-btn" data-fw="react" aria-pressed="false"><span class="fw-dot"></span>React</button>
+            <button class="tab-btn" data-fw="vue" aria-pressed="false"><span class="fw-dot"></span>Vue</button>
+          </div>
+          <div class="snippet-group" data-fw="react"><div class="snippet"><pre><span class="tok-tag">&lt;MediaCell</span>
+  <span class="tok-attr">mediaId</span>=<span class="tok-str">"5"</span>
+  <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/media/"</span>
+  <span class="tok-attr">variant</span>=<span class="tok-str">"inline"</span>
+<span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;MediaCell</span>
+  <span class="tok-attr">media-id</span>=<span class="tok-str">"5"</span>
+  <span class="tok-attr">base-url</span>=<span class="tok-str">"/media/"</span>
+  <span class="tok-attr">variant</span>=<span class="tok-str">"inline"</span>
+<span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.mediaCell({
+  selector: <span class="tok-str">"media-5"</span>,
+  mediaId: <span class="tok-str">"5"</span>,
+  baseUrl: <span class="tok-str">"/media/"</span>,
+  variant: <span class="tok-str">"inline"</span>,
+});</pre></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comp-mediasection">
+      <div class="component">
+        <div class="component-head"><h4>MediaSection</h4><div class="badges"><span class="ctx-badge needs">Requires CGS</span></div></div>
+        <p class="desc">Paginated media list, loaded from the point of sale catalogue (<code class="inline">core.medias.getCatalog(paging)</code>), as a carousel or a grid of <a href="#comp-mediacell">MediaCell</a>.</p>
+        <div class="table-wrap"><table class="props">
+          <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL or URL template for the generated links. Without placeholder, the media id is appended (<code class="inline">/media/</code> → <code class="inline">/media/5</code>); otherwise <code class="inline">{mediaId}</code> is replaced, e.g. <code class="inline">/brands/{mediaId}</code>. Placeholder values are URL-encoded; an appended id is used as is. Defaults to <code class="inline">""</code>: the link is then the bare id, relative to the current page (<code class="inline">5</code>).</td></tr>
+          <tr><td class="name">paging</td><td class="type">{ limit?, pageToken? }</td><td>Initial pagination.</td></tr>
+          <tr><td class="name">loadMore</td><td class="type">boolean?</td><td>Enables infinite scroll — only taken into account when <code class="inline">gridLayout</code> is <code class="inline">"vertical"</code>.</td></tr>
+          <tr><td class="name">header</td><td class="type">{ title, badgeLabel?, infos?, linkLabel?, to? }?</td><td>Optional section header — see <a href="#comp-header">Section header</a>.</td></tr>
+          <tr><td class="name">gridLayout</td><td class="type">"horizontal" | "vertical"</td><td>Layout — default <code class="inline">"horizontal"</code> (carousel); <code class="inline">"vertical"</code> shows a grid.</td></tr>
+          <tr><td class="name">variant</td><td class="type">"item" | "inline"</td><td>Cell template — default <code class="inline">"item"</code> (round logo with the name below); <code class="inline">"inline"</code> shows horizontal rows.</td></tr>
+        </table></div>
+        <div class="code-tabs">
+          <div class="snippet-tabbar">
+            <button class="tab-btn" data-fw="vanilla" aria-pressed="true"><span class="fw-dot"></span>JavaScript</button>
+            <button class="tab-btn" data-fw="react" aria-pressed="false"><span class="fw-dot"></span>React</button>
+            <button class="tab-btn" data-fw="vue" aria-pressed="false"><span class="fw-dot"></span>Vue</button>
+          </div>
+          <div class="snippet-group" data-fw="react"><div class="snippet"><pre><span class="tok-tag">&lt;MediaSection</span>
+  <span class="tok-attr">header</span>={{ title: <span class="tok-str">"Medias"</span> }}
+  <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/media/"</span>
+  <span class="tok-attr">paging</span>={{ limit: <span class="tok-str">10</span> }}
+  <span class="tok-attr">gridLayout</span>=<span class="tok-str">"vertical"</span>
+  <span class="tok-attr">variant</span>=<span class="tok-str">"inline"</span>
+<span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;MediaSection</span>
+  <span class="tok-attr">:header</span>=<span class="tok-str">"{ title: 'Medias' }"</span>
+  <span class="tok-attr">base-url</span>=<span class="tok-str">"/media/"</span>
+  <span class="tok-attr">:paging</span>=<span class="tok-str">"{ limit: 10 }"</span>
+  <span class="tok-attr">grid-layout</span>=<span class="tok-str">"vertical"</span>
+  <span class="tok-attr">variant</span>=<span class="tok-str">"inline"</span>
+<span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.mediaSection({
+  selector: <span class="tok-str">"medias"</span>,
+  header: { title: <span class="tok-str">"Medias"</span> },
+  baseUrl: <span class="tok-str">"/media/"</span>,
+  paging: { limit: <span class="tok-str">10</span> },
+  gridLayout: <span class="tok-str">"vertical"</span>,
+  variant: <span class="tok-str">"inline"</span>,
 });</pre></div></div>
         </div>
       </div>
@@ -1497,8 +1878,14 @@ cgsComponents.articleSection({
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">publicationId<span class="req">required</span></td><td class="type">string</td><td>Publication identifier.</td></tr>
-          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL for the generated link (<code class="inline">baseUrl + publicationId</code>). Without it, the cell is not clickable; with it, the <code class="inline">inline</code> variant also shows a chevron.</td></tr>
+          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL or URL template for the generated link. Without placeholder, the publication id is appended (<code class="inline">/publication/</code> → <code class="inline">/publication/12</code>); otherwise <code class="inline">{publicationId}</code> is replaced, e.g. <code class="inline">/kiosk/{publicationId}</code>. Placeholder values are URL-encoded; an appended id is used as is. Defaults to <code class="inline">""</code>: the link is then the bare id, relative to the current page (<code class="inline">12</code>).</td></tr>
           <tr><td class="name">variant</td><td class="type">"item" | "inline"</td><td>Visual template — default <code class="inline">"item"</code> (square logo with title below); <code class="inline">"inline"</code> is a horizontal row.</td></tr>
+        </table></div>
+        <h4 class="sub-h4">Events</h4>
+        <p class="desc"><code class="inline">trigger.intercept((href) =&gt; …)</code> replaces the link's browser navigation with your own routing (call it synchronously in the handler; it does nothing on a cmd/ctrl/shift/alt-click, which opens a new tab).</p>
+        <div class="table-wrap"><table class="props">
+          <tr><th>JavaScript · React</th><th>Vue</th><th>Fired when</th><th>Trigger</th></tr>
+          <tr><td class="name">onPublicationClick</td><td class="type">@publication-click</td><td>A publication title is clicked.</td><td class="type">{ type: "publication.click", publication: { id, title }, href }</td></tr>
         </table></div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
@@ -1510,17 +1897,21 @@ cgsComponents.articleSection({
   <span class="tok-attr">publicationId</span>=<span class="tok-str">"73"</span>
   <span class="tok-attr">baseUrl</span>=<span class="tok-str">"/publication/"</span>
   <span class="tok-attr">variant</span>=<span class="tok-str">"inline"</span>
+  <span class="tok-attr">onPublicationClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
 <span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;PublicationCell</span>
   <span class="tok-attr">publication-id</span>=<span class="tok-str">"73"</span>
   <span class="tok-attr">base-url</span>=<span class="tok-str">"/publication/"</span>
   <span class="tok-attr">variant</span>=<span class="tok-str">"inline"</span>
+  <span class="tok-attr">@publication-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
 <span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.publicationCell({
   selector: <span class="tok-str">"publication-73"</span>,
   publicationId: <span class="tok-str">"73"</span>,
   baseUrl: <span class="tok-str">"/publication/"</span>,
   variant: <span class="tok-str">"inline"</span>,
+  <span class="tok-com">// intercept: route the link with your app's router</span>
+  onPublicationClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
 });</pre></div></div>
         </div>
       </div>
@@ -1551,13 +1942,22 @@ cgsComponents.articleSection({
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">filter</td><td class="type">PublicationFilter?</td><td>Search criteria (see <a href="#core-catalog">Core → Publications</a>) — default <code class="inline">{}</code>.</td></tr>
-          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL for the generated links; cells are not clickable without it.</td></tr>
+          <tr><td class="name">baseUrl</td><td class="type">string?</td><td>Base URL or URL template for the generated links. Without placeholder, the publication id is appended (<code class="inline">/publication/</code> → <code class="inline">/publication/12</code>); otherwise <code class="inline">{publicationId}</code> is replaced, e.g. <code class="inline">/kiosk/{publicationId}</code>. Placeholder values are URL-encoded; an appended id is used as is. Defaults to <code class="inline">""</code>: the link is then the bare id, relative to the current page (<code class="inline">12</code>).</td></tr>
           <tr><td class="name">orderBy</td><td class="type">PublicationSort[]?</td><td>Result sorting.</td></tr>
           <tr><td class="name">paging</td><td class="type">{ limit?, pageToken? }</td><td>Initial pagination.</td></tr>
           <tr><td class="name">loadMore</td><td class="type">boolean?</td><td>Enables infinite scroll — only taken into account when <code class="inline">gridLayout</code> is explicitly set to <code class="inline">"vertical"</code>.</td></tr>
           <tr><td class="name">header</td><td class="type">{ title, badgeLabel?, infos?, linkLabel?, to? }?</td><td>Optional section header — see <a href="#comp-header">Section header</a>.</td></tr>
           <tr><td class="name">gridLayout</td><td class="type">"horizontal" | "vertical"</td><td>Layout — default <code class="inline">"horizontal"</code> (carousel of <code class="inline">item</code> cells); <code class="inline">"vertical"</code> shows a grid of <code class="inline">inline</code> cells.</td></tr>
           <tr><td class="name">columns</td><td class="type">{ base, md?, lg?, xl? }</td><td>Number of columns (1 to 4) per container breakpoint, for <code class="inline">"vertical"</code> — default <code class="inline">{ base: 1, md: 2, lg: 3 }</code>.</td></tr>
+        </table></div>
+        <h4 class="sub-h4">Events</h4>
+        <p class="desc">Every trigger also has <code class="inline">section</code> (the section header title) and <code class="inline">sectionIndex</code> (position of the clicked cell in the section, from 0). <code class="inline">trigger.intercept((href) =&gt; …)</code> replaces the link's browser navigation with your own routing (call it synchronously in the handler; it does nothing on a cmd/ctrl/shift/alt-click, which opens a new tab).</p>
+        <div class="table-wrap"><table class="props">
+          <tr><th>JavaScript · React</th><th>Vue</th><th>Fired when</th><th>Trigger</th></tr>
+          <tr><td class="name">onPublicationClick</td><td class="type">@publication-click</td><td>A publication title is clicked.</td><td class="type">{ type: "publication.click", publication: { id, title }, href }</td></tr>
+          <tr><td class="name">onHeaderLink</td><td class="type">@header-link</td><td>The header link is clicked (displayed when <code class="inline">header.to</code> is set).</td><td class="type">{ type: "header.link", title, href }</td></tr>
+          <tr><td class="name">onCarouselPrevious</td><td class="type">@carousel-previous</td><td>The carousel's previous button is clicked (<code class="inline">&quot;horizontal&quot;</code> layout).</td><td class="type">{ type: "carousel.previous" }</td></tr>
+          <tr><td class="name">onCarouselNext</td><td class="type">@carousel-next</td><td>The carousel's next button is clicked (<code class="inline">&quot;horizontal&quot;</code> layout).</td><td class="type">{ type: "carousel.next" }</td></tr>
         </table></div>
         <div class="note info">
           <div class="ic">i</div>
@@ -1575,6 +1975,7 @@ cgsComponents.articleSection({
   <span class="tok-attr">paging</span>={{ limit: <span class="tok-str">10</span> }}
   <span class="tok-attr">gridLayout</span>=<span class="tok-str">"vertical"</span>
   <span class="tok-attr">columns</span>={{ base: <span class="tok-str">1</span>, md: <span class="tok-str">2</span>, lg: <span class="tok-str">3</span> }}
+  <span class="tok-attr">onPublicationClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
 <span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;PublicationSection</span>
   <span class="tok-attr">:header</span>=<span class="tok-str">"{ title: 'Publications' }"</span>
@@ -1582,6 +1983,7 @@ cgsComponents.articleSection({
   <span class="tok-attr">:paging</span>=<span class="tok-str">"{ limit: 10 }"</span>
   <span class="tok-attr">grid-layout</span>=<span class="tok-str">"vertical"</span>
   <span class="tok-attr">:columns</span>=<span class="tok-str">"{ base: 1, md: 2, lg: 3 }"</span>
+  <span class="tok-attr">@publication-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
 <span class="tok-tag">/&gt;</span></pre></div></div>
           <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.publicationSection({
   selector: <span class="tok-str">"publications"</span>,
@@ -1590,6 +1992,8 @@ cgsComponents.articleSection({
   paging: { limit: <span class="tok-str">10</span> },
   gridLayout: <span class="tok-str">"vertical"</span>,
   columns: { base: <span class="tok-str">1</span>, md: <span class="tok-str">2</span>, lg: <span class="tok-str">3</span> },
+  <span class="tok-com">// intercept: route the link with your app's router</span>
+  onPublicationClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
 });</pre></div></div>
         </div>
       </div>
@@ -1597,14 +2001,27 @@ cgsComponents.articleSection({
 
     <section id="comp-skeleton">
       <div class="component">
-        <div class="component-head"><h4>Skeleton</h4><div class="badges"><span class="ctx-badge needs">Requires CGS</span></div></div>
-        <p class="desc">Renders a full page from a skeleton configured on the Cafeyn side, via <code class="inline">core.skeletons.getSkeleton(skeletonId, paging)</code> (see <a href="#core-skeletons">Core → Skeletons</a>). Each articles block is rendered as an <a href="#comp-articlesection">ArticleSection</a>, each issues block as an <a href="#comp-issuesection">IssueSection</a> and each publications block as a <a href="#comp-publicationsection">PublicationSection</a>, with the title and layout defined by the block. Videos blocks are not rendered yet.</p>
+        <div class="component-head"><h4>Skeleton</h4><span class="ctx-badge needs">Requires CGS</span></div>
+        <p class="desc">Renders a full page from a skeleton configured on the Cafeyn side, via <code class="inline">core.skeletons.getSkeleton(skeletonId, paging)</code> (see <a href="#core-skeletons">Core → Skeletons</a>). Each articles block is rendered as an <a href="#comp-articlesection">ArticleSection</a>, each issues block as an <a href="#comp-issuesection">IssueSection</a> and each publications block as a <a href="#comp-publicationsection">PublicationSection</a>, with the title, layout and cell style defined by the block. Videos blocks are not rendered yet.</p>
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">skeletonId<span class="req">required</span></td><td class="type">string</td><td>Identifier of the skeleton to render.</td></tr>
-          <tr><td class="name">getBaseUrl<span class="req">required</span></td><td class="type">(item: ArticlesBlock | IssuesBlock | PublicationsBlock) =&gt; string</td><td>Called for each block of the skeleton: returns the base URL for the links generated by the cells of that block (the content id is appended to it). Lets you choose a destination per block, e.g. from <code class="inline">item.type</code>, <code class="inline">item.id</code> or <code class="inline">item.layout.cell.style</code>.</td></tr>
+          <tr><td class="name">getBaseUrl</td><td class="type">(item: ArticlesBlock | IssuesBlock | PublicationsBlock) =&gt; string | undefined</td><td>Called for each block of the skeleton: returns the base URL or URL template for the links generated by the cells of that block, with the same rules and placeholders as the <code class="inline">baseUrl</code> prop of <a href="#comp-articlesection">ArticleSection</a>, <a href="#comp-issuesection">IssueSection</a> and <a href="#comp-publicationsection">PublicationSection</a>. Lets you choose a destination per block, e.g. from <code class="inline">item.type</code>, <code class="inline">item.id</code> or <code class="inline">item.layout.cell.style</code>. Without it, or for a block where it returns <code class="inline">undefined</code>, the cells link to the bare item id, relative to the current page.</td></tr>
           <tr><td class="name">paging</td><td class="type">{ limit?, pageToken? }</td><td>Initial pagination of the blocks.</td></tr>
           <tr><td class="name">loadMore</td><td class="type">boolean?</td><td>Enables infinite scroll: the next blocks of the skeleton are loaded when the end of the page is reached.</td></tr>
+        </table></div>
+        <h4 class="sub-h4">Events</h4>
+        <p class="desc">Every trigger also has <code class="inline">section</code> (the section header title and the block id) and <code class="inline">sectionIndex</code> (position of the clicked cell in the section, from 0). <code class="inline">trigger.intercept((href) =&gt; …)</code> replaces the link's browser navigation with your own routing (call it synchronously in the handler; it does nothing on a cmd/ctrl/shift/alt-click, which opens a new tab).</p>
+        <div class="table-wrap"><table class="props">
+          <tr><th>JavaScript · React</th><th>Vue</th><th>Fired when</th><th>Trigger</th></tr>
+          <tr><td class="name">onIssueClick</td><td class="type">@issue-click</td><td>An issue title is clicked, in any issues block.</td><td class="type">{ type: "issue.click", issue: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onIssueLocked</td><td class="type">@issue-locked</td><td>A locked issue title (padlock shown) is clicked, in any issues block, instead of <code class="inline">issue.click</code>. Call <code class="inline">intercept</code> to open your paywall; otherwise the link is followed.</td><td class="type">{ type: "issue.locked", issue: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onArticleClick</td><td class="type">@article-click</td><td>An article title is clicked, in any articles block.</td><td class="type">{ type: "article.click", article: { id, title, publicationId? }, href }</td></tr>
+          <tr><td class="name">onArticleFavoriteAdd</td><td class="type">@article-favoriteadd</td><td>The bookmark button of an article cell is clicked in any articles block (when the cell displays it).</td><td class="type">{ type: "article.favoriteadd", article: { id, title, publicationId? } }</td></tr>
+          <tr><td class="name">onArticleOptions</td><td class="type">@article-options</td><td>The options button of an article cell is clicked in any articles block (when the cell displays it).</td><td class="type">{ type: "article.options", article: { id, title, publicationId? } }</td></tr>
+          <tr><td class="name">onPublicationClick</td><td class="type">@publication-click</td><td>A publication title is clicked, in any publications block.</td><td class="type">{ type: "publication.click", publication: { id, title }, href }</td></tr>
+          <tr><td class="name">onCarouselPrevious</td><td class="type">@carousel-previous</td><td>The carousel's previous button is clicked (<code class="inline">&quot;horizontal&quot;</code> layout).</td><td class="type">{ type: "carousel.previous" }</td></tr>
+          <tr><td class="name">onCarouselNext</td><td class="type">@carousel-next</td><td>The carousel's next button is clicked (<code class="inline">&quot;horizontal&quot;</code> layout).</td><td class="type">{ type: "carousel.next" }</td></tr>
         </table></div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
@@ -1612,48 +2029,42 @@ cgsComponents.articleSection({
             <button class="tab-btn" data-fw="react" aria-pressed="false"><span class="fw-dot"></span>React</button>
             <button class="tab-btn" data-fw="vue" aria-pressed="false"><span class="fw-dot"></span>Vue</button>
           </div>
-          <div class="snippet-group" data-fw="react"><div class="snippet"><pre><span class="tok-kw">const</span> baseUrls = {
-  articles: <span class="tok-str">"/article-reader/"</span>,
-  issues: <span class="tok-str">"/pdf-reader/"</span>,
-  publications: <span class="tok-str">"/publication/"</span>,
-};
-
-<span class="tok-tag">&lt;Skeleton</span>
+          <div class="snippet-group" data-fw="react"><div class="snippet"><pre><span class="tok-tag">&lt;Skeleton</span>
   <span class="tok-attr">skeletonId</span>=<span class="tok-str">"my-skeleton-id"</span>
-  <span class="tok-attr">getBaseUrl</span>={(item) =&gt; baseUrls[item.type]}
+  <span class="tok-attr">getBaseUrl</span>={(item) =&gt;
+    item.type === <span class="tok-str">"articles"</span> ? <span class="tok-str">"/article-reader/"</span> : <span class="tok-str">"/pdf-reader/"</span>
+  }
   <span class="tok-attr">paging</span>={{ limit: <span class="tok-str">5</span> }}
   <span class="tok-attr">loadMore</span>
+  <span class="tok-attr">onIssueClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
+  <span class="tok-attr">onArticleClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
+  <span class="tok-attr">onPublicationClick</span>={(trigger) =&gt; trigger.intercept((href) =&gt; navigate(href))}
+  <span class="tok-attr">onCarouselPrevious</span>={(trigger) =&gt; console.log(trigger.type)}
+  <span class="tok-attr">onCarouselNext</span>={(trigger) =&gt; console.log(trigger.type)}
 <span class="tok-tag">/&gt;</span></pre></div></div>
-          <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;script</span> <span class="tok-attr">setup</span> <span class="tok-attr">lang</span>=<span class="tok-str">"ts"</span><span class="tok-tag">&gt;</span>
-<span class="tok-kw">import</span> { Skeleton } <span class="tok-kw">from</span> <span class="tok-str">"@cafeyn/web-cgs-vue"</span>;
-
-<span class="tok-kw">const</span> baseUrls = {
-  articles: <span class="tok-str">"/article-reader/"</span>,
-  issues: <span class="tok-str">"/pdf-reader/"</span>,
-  publications: <span class="tok-str">"/publication/"</span>,
-};
-<span class="tok-tag">&lt;/script&gt;</span>
-
-<span class="tok-tag">&lt;template&gt;</span>
-  <span class="tok-tag">&lt;Skeleton</span>
-    <span class="tok-attr">skeleton-id</span>=<span class="tok-str">"my-skeleton-id"</span>
-    <span class="tok-attr">:get-base-url</span>=<span class="tok-str">"(item) =&gt; baseUrls[item.type]"</span>
-    <span class="tok-attr">:paging</span>=<span class="tok-str">"{ limit: 5 }"</span>
-    <span class="tok-attr">load-more</span>
-  <span class="tok-tag">/&gt;</span>
-<span class="tok-tag">&lt;/template&gt;</span></pre></div></div>
-          <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre><span class="tok-kw">const</span> baseUrls = {
-  articles: <span class="tok-str">"/article-reader/"</span>,
-  issues: <span class="tok-str">"/pdf-reader/"</span>,
-  publications: <span class="tok-str">"/publication/"</span>,
-};
-
-cgsComponents.skeleton({
+          <div class="snippet-group" data-fw="vue"><div class="snippet"><pre><span class="tok-tag">&lt;Skeleton</span>
+  <span class="tok-attr">skeleton-id</span>=<span class="tok-str">"my-skeleton-id"</span>
+  <span class="tok-attr">:get-base-url</span>=<span class="tok-str">"(item) =&gt; item.type === 'articles' ? '/article-reader/' : '/pdf-reader/'"</span>
+  <span class="tok-attr">:paging</span>=<span class="tok-str">"{ limit: 5 }"</span>
+  <span class="tok-attr">load-more</span>
+  <span class="tok-attr">@issue-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
+  <span class="tok-attr">@article-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
+  <span class="tok-attr">@publication-click</span>=<span class="tok-str">"(trigger) =&gt; trigger.intercept((href) =&gt; router.push(href))"</span>
+  <span class="tok-attr">@carousel-previous</span>=<span class="tok-str">"(trigger) =&gt; console.log(trigger.type)"</span>
+  <span class="tok-attr">@carousel-next</span>=<span class="tok-str">"(trigger) =&gt; console.log(trigger.type)"</span>
+<span class="tok-tag">/&gt;</span></pre></div></div>
+          <div class="snippet-group active" data-fw="vanilla"><div class="snippet"><pre>cgsComponents.skeleton({
   selector: <span class="tok-str">"home"</span>,
   skeletonId: <span class="tok-str">"my-skeleton-id"</span>,
   getBaseUrl: (item) =&gt; baseUrls[item.type],
   paging: { limit: <span class="tok-str">5</span> },
   loadMore: <span class="tok-kw">true</span>,
+  <span class="tok-com">// intercept: route the link with your app's router</span>
+  onIssueClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
+  onArticleClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
+  onPublicationClick: (trigger) =&gt; trigger.intercept((href) =&gt; navigate(href)),
+  onCarouselPrevious: (trigger) =&gt; console.log(trigger.type),
+  onCarouselNext: (trigger) =&gt; console.log(trigger.type),
 });</pre></div></div>
         </div>
       </div>
@@ -1684,7 +2095,9 @@ cgsComponents.skeleton({
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">articleIds<span class="req">required</span></td><td class="type">string[]</td><td>Articles available for navigation.</td></tr>
-          <tr><td class="name">config</td><td class="type">object?</td><td><code class="inline">language</code>, <code class="inline">allowTextSelection</code>, <code class="inline">bookmark</code>, <code class="inline">share</code>, <code class="inline">textToSpeech</code>, <code class="inline">events.shareArticle</code>…</td></tr>
+          <tr><td class="name">config</td><td class="type">object?</td><td><code class="inline">language</code>, <code class="inline">allowTextSelection</code>, <code class="inline">bookmark</code>, <code class="inline">share</code>, <code class="inline">textToSpeech</code>…</td></tr>
+          <tr><td class="name">onArticleFavoriteAdd / onArticleFavoriteRemove</td><td class="type">(trigger) =&gt; void</td><td>Click on the bookmark icon (<code class="inline">@article-favoriteadd</code> / <code class="inline">@article-favoriteremove</code> in Vue); <code class="inline">article.favoriteremove</code> when the article is already a favorite. See <a href="#events-reference">Event reference</a>.</td></tr>
+          <tr><td class="name">onArticleShare</td><td class="type">(trigger) =&gt; void</td><td>Click on a share link (<code class="inline">@article-share</code> in Vue), with <code class="inline">trigger.article</code> and <code class="inline">trigger.platform</code>.</td></tr>
         </table></div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
@@ -1732,7 +2145,7 @@ cgsComponents.skeleton({
       <div class="prose"><p>Whatever the framework, <code class="inline">ArticleReader</code> simply calls the imperative API of the <code class="inline">articlereader</code> package on a <code class="inline">&lt;div&gt;</code> that it mounts itself.</p></div>
       <div class="table-wrap"><table class="props">
         <tr><th>Method</th><th>Description</th></tr>
-        <tr><td class="name">init(config)</td><td>Mounts the reader. Requires <code class="inline">target</code>, <code class="inline">cgsInstance</code> and <code class="inline">articleIds</code>.</td></tr>
+        <tr><td class="name">init(config)</td><td>Mounts the reader. Requires <code class="inline">target</code>, <code class="inline">cgsInstance</code> and <code class="inline">articleIds</code>. Without a framework, pass <code class="inline">onTrigger: (trigger) =&gt; …</code> in <code class="inline">config</code> to receive every <a href="#events">event</a> in one callback, then switch on <code class="inline">trigger.type</code>.</td></tr>
         <tr><td class="name">updateArticles(articleIds)</td><td>Replaces the list of navigable articles without unmounting the reader.</td></tr>
         <tr><td class="name">destroy()</td><td>Unmounts the reader and resets its internal state.</td></tr>
       </table></div>
@@ -1809,7 +2222,6 @@ cgsComponents.skeleton({
         <tr><td class="name">share.baseUrl</td><td class="type">string</td><td>Base URL for the links generated when sharing.</td></tr>
         <tr><td class="name">share.platforms</td><td class="type">("facebook" | "twitter" | "x" | "linkedin" | "email")[]</td><td>Platforms offered in the share panel.</td></tr>
         <tr><td class="name">share.imagePlaceholder</td><td class="type">string</td><td>Image used if the article has no main image.</td></tr>
-        <tr><td class="name">events.shareArticle</td><td class="type">(data: { article, platform }) =&gt; void</td><td>Called after a share. <code class="inline">platform</code> can also be <code class="inline">"linkCopied"</code> (link copied).</td></tr>
         <tr><td class="name">print.enabled</td><td class="type">boolean</td><td>Displays the print button.</td></tr>
       </table></div>
 
@@ -1886,10 +2298,6 @@ cgsComponents.skeleton({
     platforms: [<span class="tok-str">"facebook"</span>, <span class="tok-str">"twitter"</span>, <span class="tok-str">"x"</span>, <span class="tok-str">"linkedin"</span>, <span class="tok-str">"email"</span>], <span class="tok-com">// all possible values</span>
     imagePlaceholder: <span class="tok-str">"/share-placeholder.jpg"</span>,
   },
-  events: {
-    shareArticle: ({ article, platform }) =&gt;
-      analytics.track(<span class="tok-str">"share"</span>, { articleId: article.id, platform }), <span class="tok-com">// platform also includes "linkCopied"</span>
-  },
   print: { enabled: <span class="tok-kw">true</span> },
 
   <span class="tok-com">// — Lifecycle —</span>
@@ -1907,7 +2315,8 @@ cgsComponents.skeleton({
         <div class="table-wrap"><table class="props">
           <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
           <tr><td class="name">issueId<span class="req">required</span></td><td class="type">string</td><td>Issue to open.</td></tr>
-          <tr><td class="name">config</td><td class="type">object?</td><td><code class="inline">pageMode</code>, <code class="inline">zoomMin/Max</code>, <code class="inline">bookmarkPage</code>, <code class="inline">search</code>, <code class="inline">share</code>, <code class="inline">events.pageOpen</code>…</td></tr>
+          <tr><td class="name">config</td><td class="type">object?</td><td><code class="inline">pageMode</code>, <code class="inline">zoomMin/Max</code>, <code class="inline">bookmarkPage</code>, <code class="inline">search</code>, <code class="inline">share</code>…</td></tr>
+          <tr><td class="name">onPageView, onArticleView, onPageBookmark…</td><td class="type">(trigger) =&gt; void</td><td>One event per reader action (<code class="inline">@page-view</code>… in Vue): issue, article and page views, zoom, bookmarks, shares, table of contents, enrichment clicks. Full list in the <a href="#events-reference">Event reference</a>.</td></tr>
         </table></div>
         <div class="code-tabs">
           <div class="snippet-tabbar">
@@ -1945,7 +2354,7 @@ cgsComponents.skeleton({
       <div class="prose"><p><code class="inline">PDFReader</code> calls the imperative API of the <code class="inline">pdfreader</code> package on a <code class="inline">&lt;div&gt;</code> that it mounts itself — same principle as <a href="#reader-article">ArticleReader</a>, but with no equivalent of <code class="inline">updateArticles()</code>.</p></div>
       <div class="table-wrap"><table class="props">
         <tr><th>Method</th><th>Description</th></tr>
-        <tr><td class="name">init(config)</td><td>Mounts the reader. Requires <code class="inline">target</code>, <code class="inline">cgsInstance</code> and <code class="inline">issueId</code>.</td></tr>
+        <tr><td class="name">init(config)</td><td>Mounts the reader. Requires <code class="inline">target</code>, <code class="inline">cgsInstance</code> and <code class="inline">issueId</code>. Without a framework, pass <code class="inline">onTrigger: (trigger) =&gt; …</code> in <code class="inline">config</code> to receive every <a href="#events">event</a> in one callback, then switch on <code class="inline">trigger.type</code>.</td></tr>
         <tr><td class="name">destroy()</td><td>Unmounts the reader and resets its internal state.</td></tr>
       </table></div>
       <div class="note info"><div class="ic">i</div><p>To open another issue, you must call <code class="inline">destroy()</code> then <code class="inline">init()</code> with a new <code class="inline">issueId</code> — unlike <code class="inline">ArticleReader</code>, the content list cannot be updated on the fly.</p></div>
@@ -2028,14 +2437,6 @@ cgsComponents.skeleton({
         <tr><th>Option</th><th>Type</th><th>Description</th></tr>
         <tr><td class="name">renewTicket</td><td class="type">{ enabled, lifetime, headers, url }</td><td>Renews the reading ticket before it expires — see the warning below.</td></tr>
         <tr><td class="name">closeButton / downloadButton</td><td class="type">() =&gt; void</td><td>Callbacks for the close and download buttons.</td></tr>
-        <tr><td class="name">triggerDoublePagesEvent</td><td class="type">boolean</td><td>Emits a dedicated event when a double page is displayed.</td></tr>
-        <tr><td class="name">events.pageOpen</td><td class="type">(data: { currentPage, totalPages, isDoublePage }) =&gt; void</td><td>Called on every page change.</td></tr>
-        <tr><td class="name">events.pageZoomEnter / .pageZoomChange</td><td class="type">(data) =&gt; void / (zoomLevel) =&gt; void</td><td>Called when zoom is entered and on every zoom level change.</td></tr>
-        <tr><td class="name">events.articleOpen / .articleClose</td><td class="type">(article) =&gt; void</td><td>Called when an embedded article is opened/closed.</td></tr>
-        <tr><td class="name">events.bookmarkArticle / .bookmarkPage (+ unbookmark…)</td><td class="type">function</td><td>Mirror the <code class="inline">set</code>/<code class="inline">unset</code> callbacks above.</td></tr>
-        <tr><td class="name">events.summaryOpen / .summaryClose</td><td class="type">() =&gt; void</td><td>Called when the table of contents is opened/closed.</td></tr>
-        <tr><td class="name">events.issueOpen / .issueShared</td><td class="type">(metadata) =&gt; void</td><td>Called when the issue is opened and when it is shared.</td></tr>
-        <tr><td class="name">events.boxClick</td><td class="type">(box) =&gt; void</td><td>Called when a page enrichment is clicked.</td></tr>
       </table></div>
 
       <div class="snippet"><div class="bar"><span class="fname">Example — all config options</span></div><pre><span class="tok-com">// This object is passed as-is via the "config" prop/option,</span>
@@ -2120,24 +2521,9 @@ cgsComponents.skeleton({
   renewTicket: { enabled: <span class="tok-kw">false</span>, lifetime: <span class="tok-str">0</span>, headers: {}, url: <span class="tok-str">""</span> }, <span class="tok-com">// mechanism not active, see the warning below</span>
   closeButton: () =&gt; history.go(-<span class="tok-str">1</span>),
   downloadButton: () =&gt; window.open(downloadUrl, <span class="tok-str">"_blank"</span>),
-  triggerDoublePagesEvent: <span class="tok-kw">true</span>,
-  events: {
-    pageOpen: ({ currentPage, totalPages }) =&gt; analytics.track(<span class="tok-str">"page_view"</span>, { currentPage, totalPages }),
-    pageZoomEnter: ({ currentPage }) =&gt; analytics.track(<span class="tok-str">"zoom_enter"</span>, { currentPage }),
-    pageZoomChange: (zoomLevel) =&gt; analytics.track(<span class="tok-str">"zoom_change"</span>, { zoomLevel }),
-    articleOpen: (article) =&gt; analytics.track(<span class="tok-str">"article_open"</span>, { id: article.id }),
-    articleClose: (article) =&gt; analytics.track(<span class="tok-str">"article_close"</span>, { id: article.id }),
-    bookmarkArticle: (article) =&gt; analytics.track(<span class="tok-str">"bookmark_article"</span>, { id: article.id }),
-    unbookmarkArticle: (article) =&gt; analytics.track(<span class="tok-str">"unbookmark_article"</span>, { id: article.id }),
-    bookmarkPage: (page) =&gt; analytics.track(<span class="tok-str">"bookmark_page"</span>, { page }),
-    unbookmarkPage: (page) =&gt; analytics.track(<span class="tok-str">"unbookmark_page"</span>, { page }),
-    summaryOpen: () =&gt; analytics.track(<span class="tok-str">"summary_open"</span>),
-    summaryClose: () =&gt; analytics.track(<span class="tok-str">"summary_close"</span>),
-    issueOpen: (metadata) =&gt; analytics.track(<span class="tok-str">"issue_open"</span>, { title: metadata.title }),
-    issueShared: (metadata) =&gt; analytics.track(<span class="tok-str">"issue_shared"</span>, { title: metadata.title }),
-    boxClick: (box) =&gt; analytics.track(<span class="tok-str">"box_click"</span>, { type: box.type, target: box.target }),
-  },
-};</pre></div>
+};
+<span class="tok-com">// Page views, zoom, bookmarks, shares… are events of the component,</span>
+<span class="tok-com">// not config options: see the Event reference.</span></pre></div>
 
       <div class="note warn">
         <div class="ic">!</div>
@@ -2147,7 +2533,7 @@ cgsComponents.skeleton({
 
 
     <footer class="pagefoot">
-      CGS SDK · web-cgs v0.2.0 — Implementation guide, first version. Generated from an exploration of the monorepo source code (packages/*, ui/, tests/*).
+      CGS SDK · web-cgs v1.2.2 — Implementation guide, first version. Generated from an exploration of the monorepo source code (packages/*, ui/, tests/*).
     </footer>
 
   </main>
